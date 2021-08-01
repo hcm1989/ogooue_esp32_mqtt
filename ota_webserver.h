@@ -385,7 +385,7 @@ const char Resultado_Erro[] PROGMEM = R"=====(
                       </html>)=====";
 */
 
-
+/*
   void otaWebServerPag(void) {
     if (WiFi.status() == WL_CONNECTED) //Verificar a Ligação do Wifi
     {
@@ -492,7 +492,7 @@ const char Resultado_Erro[] PROGMEM = R"=====(
           Serial << "Erro na ligação do WiFi."<< endl;
       }
   }
-
+*/
 
 
 void otaWebServerPag(void) {
