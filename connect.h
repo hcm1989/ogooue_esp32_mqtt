@@ -28,8 +28,8 @@ void adequirirRede(void) {
         }
         case (REDE_MGERT): 
         {  
-           ssid = "Mgert-Escritorios";  
-           password = "86040228";      
+           ssid = "HUAWEI_B535_57A7";  
+           password = "419YJ3NYLM0";      
         break;
         }
     }
