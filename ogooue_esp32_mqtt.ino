@@ -8,8 +8,8 @@
 #include <SPIFFS.h>
 
 //Escolher REDE
-#define TIPO_DE_REDE REDE_MGERT 
-//#define TIPO_DE_REDE REDE_CASA
+//#define TIPO_DE_REDE REDE_MGERT 
+#define TIPO_DE_REDE REDE_CASA
 
 //Escolher do IP 
 //#define TIPO_DE_IP IP_ESTATICO_CASA
@@ -28,7 +28,7 @@ void setup() {
     otaWebServerPag();
 
       if(!SPIFFS.begin()){
-        Serial.println("An Error has occurred while mounting SPIFFS");
+        Serial.println("Erro durante a montagem do SPIFFS");
         return;
   }
 
