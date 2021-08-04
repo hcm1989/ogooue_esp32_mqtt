@@ -1,6 +1,5 @@
 #define IP WiFi.localIP()
 
-#define TIPO_DE_REDE REDE_CASA
 #define REDE_CASA 0
 #define REDE_MGERT 1
 
