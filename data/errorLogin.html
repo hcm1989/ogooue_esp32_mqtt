@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+    <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script type="text/javascript" src="materialize.js"></script>
+  <title>Ogooué - Iniciar a sessão</title>
+  
+  <style>
+        /* label color */
+     .input-field label {
+     color: #FF0000;
+     }
+  </style>
+  
+
+
+</head>
+<body style="background:#F2F2F2">
+    <div class="container">
+        <p style="margin-top: 8em">
+    </p>
+
+      <div class="row">
+        <div class="col s6" >
+          <img class="responsive-img" src="logoOgooue" width="250">
+          <h3><span style="color:#f57c00">Juntos</span> <span style="color:#8bc34a">Inovamos</span></h3>
+        </div>
+        
+        <div class="col s6">
+          <div class="card white" style="border-radius:10px">
+            <div class="card-content white-black" >
+                <div class="row">
+                <form  action="/login" method="post" enctype="multipart/form-data">
+                  <div class="input-field col s12">
+                    <input id="admin" type="text" class="validate" name="user">
+                    <label for="admin" >Administrador</label>
+                    <span class="helper-text" style="color:#FF0000">Nome do administrador Invalido</span>
+                  </div>
+                  
+                  <div class="input-field col s12">
+                    <input id="password" type="password" class="validate" type="password" name="password">
+                    <label for="password">Palavra-passe</label>
+                    <span class="helper-text" style="color:#FF0000">Palavra-passe Invalida</span>
+                  </div>
+                  
+                  <div class="center">
+                    <div class="input-field col s12">
+                      <input class="waves-light btn"   style="border-radius:5px" type="submit"  value="Iniciar sessão">
+                    </div>
+                  </div>
+                </form>
+                </div>
+            </div>
+          </div >
+        </div> 
+      </div>
+  </div>
+    <div class="row"  >
+      <div class="center" style="margin:250px">
+        <div class="col s12">
+          <h6>Patrocinadores:</h6>
+          <img class="responsive-img" src="logoMgert" width="200" >    <img class="responsive-img" src="logoEst" width="70">
+        </div>
+      </div>
+    </div>
+
+
+<script>
+	var connection = new WebSocket('ws://'+location.hostname+':4001/');
+	
+</script>
+</body>
+</html>
