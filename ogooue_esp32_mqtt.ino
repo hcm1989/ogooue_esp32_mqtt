@@ -59,12 +59,6 @@ void notFound(AsyncWebServerRequest *request)
     request->send(404, "text/plain", "Not found");
 }
 
-//apagar esta função 
-void log(String s) {
-  // Gera log na Serial
-  Serial.println(s);
-}
-
 
 String hexStr(const unsigned long &h, const byte &l = 8) {
   // Retorna valor em formato hexadecimal
@@ -112,7 +106,7 @@ boolean configRead() {
     // Falha na leitura, assume valores de defeito
     configReset();
 
-    log(F("Erro na leitura do CONFIG, os valores assumidos serão os de defeito."));
+    Serial <<"Erro na leitura do CONFIG, os valores assumidos serão os de defeito."<<endl;
     return false;
   } else {
     // Sucesso na leitura
@@ -122,9 +116,9 @@ boolean configRead() {
 
     file.close();
 
-    log(F("\nA Ler no config:"));
+    Serial <<"A Ler no config:"<<endl;
     serializeJsonPretty(jsonConfig, Serial);
-    log("");
+    Serial <<""<<endl;
 
     return true;
   }
@@ -145,9 +139,9 @@ boolean configSave() {
     serializeJsonPretty(jsonConfig, file);
     file.close();
 
-    log(F("\nA Gravar no config:"));
+    Serial <<"A Gravar no config:"<<endl;
     serializeJsonPretty(jsonConfig, Serial);
-    log("");
+    Serial <<""<<endl;
 
     return true;
   }
@@ -249,7 +243,7 @@ void setup()
             } else {
                 request->send(500, F("text/plain"), F("Home - ERROR 500"));
             }
-            //request->send(404, "text/plain", "Not found");
+                server.onNotFound(notFound);
         }
         else{
           //server.onNotFound(notFound);
