@@ -14,8 +14,8 @@
 
 
 //Declaração de variaveis 
-#define TIPO_DE_REDE REDE_MGERT 
-//#define TIPO_DE_REDE REDE_CASA
+//#define TIPO_DE_REDE REDE_MGERT 
+#define TIPO_DE_REDE REDE_CASA
 
 //Escolher do IP 
 //#define TIPO_DE_IP IP_ESTATICO_CASA
@@ -231,31 +231,25 @@ void setup()
           Serial << password << endl;
 
 */
-
-         Serial <<"AQUI 0"<< endl;       
-  File file = SPIFFS.open("/dashboard.html", "r");
-  if (file) {
-    file.setTimeout(100);
-    String s = file.readString();
-    file.close();
-Serial <<"AQUI 1"<< endl;
-    // Atualiza conteúdo dinâmico
-    s.replace(F("#id#")       , id);
-Serial.println(s);   
-    // Envia dados
-   //request->send(200, F("text/html"), s);
-   //request->send(SPIFFS, "/dashboard.html", "text/html");
-   request->send(200, F("text/html"), s);
+        File file = SPIFFS.open("/dashboard.html", "r");
+        if (file) {
+            file.setTimeout(100);
+            String s = file.readString();
+            file.close();
+            // Atualiza conteúdo dinâmico
+            s.replace(F("#id#")       , id);
+            //Serial.println(s);   
+            // Enviar os dados
+            //request->send(200, F("text/html"), s);
+            //request->send(SPIFFS, "/dashboard.html", "text/html");
+            request->send(200, F("text/html"), s);
    
-    //log("Home - Cliente: " + ipStr(server.client().remoteIP()) +
-      //  (server.uri() != "/" ? " [" + server.uri() + "]" : ""));
-  } else {
-    request->send(500, F("text/plain"), F("Home - ERROR 500"));
-  }
- //request->send(404, "text/plain", "Not found");
-    Serial <<"AQUI 2"<< endl;  
-
-  
+            //log("Home - Cliente: " + ipStr(server.client().remoteIP()) +
+            //  (server.uri() != "/" ? " [" + server.uri() + "]" : ""));
+            } else {
+                request->send(500, F("text/plain"), F("Home - ERROR 500"));
+            }
+            //request->send(404, "text/plain", "Not found");
         }
         else{
           //server.onNotFound(notFound);
