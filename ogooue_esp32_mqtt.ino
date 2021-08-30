@@ -33,18 +33,21 @@ const uint32_t porta_websocket = 4001;
 
 const char* PARAM_USER = "user";
 const char* PARAM_PASSWORD = "password";
-const String HTTP_USERNAME = "Ogooue";
-const String HTTP_PASSWORD = "admin";
+//const String HTTP_USERNAME = "Ogooueadmin";
+//const String HTTP_PASSWORD = "admin";
 
 bool wifi_config = false;
 
 
 //Dimensionamento do JSON
-const size_t JSON_SIZE =  JSON_OBJECT_SIZE(3) + 130;
+const size_t JSON_SIZE =  JSON_OBJECT_SIZE(5) + 200;
 
 char id[30];
 char ssid_wifi[30];
 char pw[30];
+char http_username[30];
+char http_password[20];
+
 
 #include "connect.h"
 
@@ -58,6 +61,7 @@ void notFound(AsyncWebServerRequest *request)
 {
     request->send(404, "text/plain", "Not found");
 }
+
 
 
 String hexStr(const unsigned long &h, const byte &l = 8) {
@@ -82,19 +86,24 @@ String ipStr(const IPAddress &ip) {
 }
 
 
+
 String deviceID() {
     // ESP32 utiliza função getEfuseMac()
     "IeC-" + hexStr(ESP.getEfuseMac());
 }
 
 
+
 // Funções de Configuração ------------------------------
 void  configReset() {
   //configuração de Defeito
   strlcpy(id, "Ogooué Device", sizeof(id)); 
-  strlcpy(ssid_wifi, "", sizeof(ssid_wifi)); 
+  strlcpy(ssid_wifi, ssid, sizeof(ssid_wifi)); 
   strlcpy(pw, "", sizeof(pw)); 
+  strlcpy(http_username, "Ogooue", sizeof(http_username)); 
+  strlcpy(http_password, "admin", sizeof(http_password));
 }
+
 
 
 boolean configRead() {
@@ -113,6 +122,8 @@ boolean configRead() {
     strlcpy(id, jsonConfig["id"]      | "", sizeof(id)); 
     strlcpy(ssid_wifi, jsonConfig["ssid"]  | "", sizeof(ssid_wifi)); 
     strlcpy(pw, jsonConfig["pw"]      | "", sizeof(pw)); 
+    strlcpy(http_username, jsonConfig["http_username"]      | "", sizeof(http_username)); 
+    strlcpy(http_password, jsonConfig["http_password"]      | "", sizeof(http_password)); 
 
     file.close();
 
@@ -125,6 +136,7 @@ boolean configRead() {
 }
 
 
+
 boolean configSave() {
   // Gravação da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
@@ -135,7 +147,9 @@ boolean configSave() {
     jsonConfig["id"]    = id;
     jsonConfig["ssid"]  = ssid_wifi;
     jsonConfig["pw"]    = pw;
-
+    jsonConfig["http_username"]    = http_username;
+    jsonConfig["http_password"]    = http_password;
+    
     serializeJsonPretty(jsonConfig, file);
     file.close();
 
@@ -147,6 +161,7 @@ boolean configSave() {
   }
   return false;
 }
+
 
 
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
@@ -201,6 +216,8 @@ void setup()
 
      configSave();
 
+
+    Serial << "Teste Identicficação: " +String(http_username) << endl;
     server.on("/", HTTP_GET, [](AsyncWebServerRequest * request)
     { 
         request->send(SPIFFS, "/homeIndex.html", "text/html"); 
@@ -219,34 +236,37 @@ void setup()
             password = "Password Invalida";
         }
         
-        if(HTTP_USERNAME == admin && HTTP_PASSWORD == password){
+        if(String(http_username) == admin && String(http_password) == password){
    /*       request->send(SPIFFS, "/dashboard.html", "text/html");
           Serial << admin << endl;
           Serial << password << endl;
-
-*/
-        File file = SPIFFS.open("/dashboard.html", "r");
-        if (file) {
-            file.setTimeout(100);
-            String s = file.readString();
-            file.close();
-            // Atualiza conteúdo dinâmico
-            s.replace(F("#id#")       , id);
-            //Serial.println(s);   
-            // Enviar os dados
-            //request->send(200, F("text/html"), s);
-            //request->send(SPIFFS, "/dashboard.html", "text/html");
-            request->send(200, F("text/html"), s);
-   
-            //log("Home - Cliente: " + ipStr(server.client().remoteIP()) +
-            //  (server.uri() != "/" ? " [" + server.uri() + "]" : ""));
-            } else {
-                request->send(500, F("text/plain"), F("Home - ERROR 500"));
-            }
-                server.onNotFound(notFound);
+  */
+          File file = SPIFFS.open("/dashboard.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo dinâmico
+              s.replace(F("#id#")       , id);
+              s.replace(F("#ssid_wifi#")       , ssid_wifi);
+              s.replace(F("#ip#")       , ipStr(IP));
+              s.replace(F("#porta_webserver#")       , String(porta_webserver));
+              s.replace(F("#http_username#")       , http_username);
+              
+              /*Serial.println(s);   
+              Enviar os dados
+              request->send(200, F("text/html"), s);
+              request->send(SPIFFS, "/dashboard.html", "text/html");*/
+              //Enviar os dados
+              request->send(200, F("text/html"), s);
+     
+              /*log("Home - Cliente: " + ipStr(server.client().remoteIP()) +
+              (server.uri() != "/" ? " [" + server.uri() + "]" : ""));*/
+          } else {
+              server.onNotFound(notFound);
+          }   
         }
         else{
-          //server.onNotFound(notFound);
           request->send(SPIFFS, "/errorLogin.html", "text/html");
           Serial << "Nome do Administrador invalido e Password invalida" << endl;
         }
