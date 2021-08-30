@@ -14,8 +14,8 @@
 
 
 //Declaração de variaveis 
-//#define TIPO_DE_REDE REDE_MGERT 
-#define TIPO_DE_REDE REDE_CASA
+#define TIPO_DE_REDE REDE_MGERT 
+//#define TIPO_DE_REDE REDE_CASA
 
 //Escolher do IP 
 //#define TIPO_DE_IP IP_ESTATICO_CASA
