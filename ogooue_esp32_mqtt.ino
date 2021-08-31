@@ -420,6 +420,7 @@ void loop()
 
 
 
+
 void ledPixel(int led_funcao)
 {
     switch(led_funcao)
