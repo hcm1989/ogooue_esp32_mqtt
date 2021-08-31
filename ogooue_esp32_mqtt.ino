@@ -42,6 +42,7 @@ const char* PARAM_PASSWORD = "password";
 //const String HTTP_PASSWORD = "admin";
 
 
+
 const char* mqtt_server = "192.168.1.122";
 const char* mqtt_user = "admin";
 const char* mqtt_pass= "admin";
