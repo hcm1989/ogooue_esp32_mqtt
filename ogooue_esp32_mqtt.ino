@@ -35,6 +35,7 @@ Ticker timer;
 const uint32_t porta_webserver = 4000;
 const uint32_t porta_websocket = 4001;
 
+
 const char* PARAM_USER = "user";
 const char* PARAM_PASSWORD = "password";
 //const String HTTP_USERNAME = "Ogooueadmin";
@@ -52,7 +53,6 @@ int value = 0;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
-
 
 bool wifi_config = false;
 
@@ -84,12 +84,8 @@ void notFound(AsyncWebServerRequest *request)
 
 
 
-
 String hexStr(const unsigned long &h, const byte &l = 8) 
 {
-
-String hexStr(const unsigned long &h, const byte &l = 8) {
-
   // Retorna valor em formato hexadecimal
   String s;
   s= String(h, HEX);
@@ -113,12 +109,8 @@ String ipStr(const IPAddress &ip)
 
 
 
-
 String deviceID() 
 {
-
-String deviceID() {
-
     // ESP32 utiliza função getEfuseMac()
     "IeC-" + hexStr(ESP.getEfuseMac());
 }
@@ -138,12 +130,8 @@ void  configReset()
 
 
 
-
 boolean configRead() 
 {
-
-boolean configRead() {
-
   // Leitura da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -174,12 +162,8 @@ boolean configRead() {
 
 
 
-
 boolean configSave() 
 {
-
-boolean configSave() {
-
   // Gravação da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -203,7 +187,6 @@ boolean configSave() {
   }
   return false;
 }
-
 
 
 
@@ -269,8 +252,6 @@ void sendMessageMqtt()
 
 
 
-
-  
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
 {
     switch (type) 
@@ -438,6 +419,7 @@ void loop()
 
     sendMessageMqtt();
 }
+
 
 
 
