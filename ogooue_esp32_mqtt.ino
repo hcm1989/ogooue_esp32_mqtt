@@ -11,16 +11,20 @@
 //#include <DHT.h> 
 #include <SPIFFS.h>
 #include <Ticker.h>
+#include <PubSubClient.h>
+
 
 
 //Declaração de variaveis 
 //#define TIPO_DE_REDE REDE_MGERT 
 #define TIPO_DE_REDE REDE_CASA
 
+
 //Escolher do IP 
 //#define TIPO_DE_IP IP_ESTATICO_CASA
 #define TIPO_DE_IP IP_DHCP
 //#define TIPO_DE_IP IP_ESTATICO_MGERT
+
 
 #define PIN 18
 #define NUMPIXELS 1
@@ -36,8 +40,24 @@ const char* PARAM_PASSWORD = "password";
 //const String HTTP_USERNAME = "Ogooueadmin";
 //const String HTTP_PASSWORD = "admin";
 
+
+
+const char* mqtt_server = "192.168.1.122";
+const char* mqtt_user = "admin";
+const char* mqtt_pass= "admin";
+unsigned long lastMsg = 0;
+#define MSG_BUFFER_SIZE  (50)
+char msg[MSG_BUFFER_SIZE];
+int value = 0;
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+
 bool wifi_config = false;
 
+
+#define BUILTIN_LED 14
 
 //Dimensionamento do JSON
 const size_t JSON_SIZE =  JSON_OBJECT_SIZE(5) + 200;
@@ -64,7 +84,12 @@ void notFound(AsyncWebServerRequest *request)
 
 
 
+
+String hexStr(const unsigned long &h, const byte &l = 8) 
+{
+
 String hexStr(const unsigned long &h, const byte &l = 8) {
+
   // Retorna valor em formato hexadecimal
   String s;
   s= String(h, HEX);
@@ -75,7 +100,8 @@ String hexStr(const unsigned long &h, const byte &l = 8) {
 
 
 
-String ipStr(const IPAddress &ip) {
+String ipStr(const IPAddress &ip) 
+{
   // Retorna IPAddress em formato "n.n.n.n"
   String sFn = "";
   for (byte bFn = 0; bFn < 3; bFn++) {
@@ -87,7 +113,12 @@ String ipStr(const IPAddress &ip) {
 
 
 
+
+String deviceID() 
+{
+
 String deviceID() {
+
     // ESP32 utiliza função getEfuseMac()
     "IeC-" + hexStr(ESP.getEfuseMac());
 }
@@ -95,7 +126,8 @@ String deviceID() {
 
 
 // Funções de Configuração ------------------------------
-void  configReset() {
+void  configReset() 
+{
   //configuração de Defeito
   strlcpy(id, "Ogooué Device", sizeof(id)); 
   strlcpy(ssid_wifi, ssid, sizeof(ssid_wifi)); 
@@ -106,7 +138,12 @@ void  configReset() {
 
 
 
+
+boolean configRead() 
+{
+
 boolean configRead() {
+
   // Leitura da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -137,7 +174,12 @@ boolean configRead() {
 
 
 
+
+boolean configSave() 
+{
+
 boolean configSave() {
+
   // Gravação da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -164,6 +206,71 @@ boolean configSave() {
 
 
 
+
+//função mqtt
+void callback(char* topic, byte* payload, unsigned int length) 
+{
+    Serial << "Message arrived [" << topic << "] ";
+    for (int i = 0; i < length; i++) {
+      Serial << (char)payload[i] << endl;
+    }
+
+
+    // Switch on the LED if an 1 was received as first character
+    if ((char)payload[0] == '1') {
+      digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
+      // but actually the LED is on; this is because
+      // it is active low on the ESP-01)
+    } else {
+      digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
+    }
+
+}
+
+
+
+void reconnect() 
+{
+  // Loop until we're reconnected
+  while (!client.connected()) {
+    Serial << "Attempting MQTT connection..." << endl;
+    // Create a random client ID
+    String clientId = "ES32Client-";
+    clientId += String(random(0xffff), HEX);
+    // Attempt to connect
+    if (client.connect(clientId.c_str(),mqtt_user,mqtt_pass)) {
+      Serial << "connected" << endl;
+      // Once connected, publish an announcement...
+      client.publish("outTopic", "hello world");
+      // ... and resubscribe
+      client.subscribe("inTopic");
+    } else {
+      Serial << "failed, rc=" <<  client.state() << " try again in 5 seconds" << endl;
+      // Wait 5 seconds before retrying
+      delay(5000);
+    }
+  }
+}
+
+
+
+void sendMessageMqtt()
+{
+    unsigned long now = millis();
+    if (now - lastMsg > 2000) {
+      lastMsg = now;
+      ++value;
+      snprintf (msg, MSG_BUFFER_SIZE, "hello world #%ld", value);
+      Serial << "Publish message: " <<endl;
+      Serial << msg << endl;
+      client.publish("outTopic", msg); 
+    }
+}
+
+
+
+
+  
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
 {
     switch (type) 
@@ -199,19 +306,23 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
 
 void setup()
 {
+    pinMode(BUILTIN_LED, OUTPUT);     // Initialize the BUILTIN_LED pin as an output
     pixels.begin();
     adequirirRede();
     Serial.begin(115200); 
     Serial << "A Ligar Wifi..." << endl;
     adequirirIp();
-    //otaWebServerPag();
 
     if(!SPIFFS.begin())
     {
        Serial << "Erro durante a montagem do SPIFFS" << endl;
        return;
     }
-//Leitura da configuração
+
+    client.setServer(mqtt_server, 1883);
+    client.setCallback(callback);
+    
+     //Leitura da configuração
      configRead();
 
      configSave();
@@ -318,6 +429,14 @@ void setup()
 void loop() 
 {
     websockets.loop();
+
+    client.loop();
+    
+    if (!client.connected()) {
+      reconnect();
+    }
+
+    sendMessageMqtt();
 }
 
 
