@@ -41,6 +41,7 @@ const char* PARAM_PASSWORD = "password";
 //const String HTTP_PASSWORD = "admin";
 
 
+
 const char* mqtt_server = "192.168.1.122";
 const char* mqtt_user = "admin";
 const char* mqtt_pass= "admin";
@@ -51,6 +52,7 @@ int value = 0;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
+
 
 bool wifi_config = false;
 
@@ -82,8 +84,12 @@ void notFound(AsyncWebServerRequest *request)
 
 
 
+
 String hexStr(const unsigned long &h, const byte &l = 8) 
 {
+
+String hexStr(const unsigned long &h, const byte &l = 8) {
+
   // Retorna valor em formato hexadecimal
   String s;
   s= String(h, HEX);
@@ -107,8 +113,12 @@ String ipStr(const IPAddress &ip)
 
 
 
+
 String deviceID() 
 {
+
+String deviceID() {
+
     // ESP32 utiliza função getEfuseMac()
     "IeC-" + hexStr(ESP.getEfuseMac());
 }
@@ -128,8 +138,12 @@ void  configReset()
 
 
 
+
 boolean configRead() 
 {
+
+boolean configRead() {
+
   // Leitura da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -160,8 +174,12 @@ boolean configRead()
 
 
 
+
 boolean configSave() 
 {
+
+boolean configSave() {
+
   // Gravação da configuração
   StaticJsonDocument<JSON_SIZE> jsonConfig;
 
@@ -185,6 +203,7 @@ boolean configSave()
   }
   return false;
 }
+
 
 
 
@@ -250,6 +269,8 @@ void sendMessageMqtt()
 
 
 
+
+  
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
 {
     switch (type) 
