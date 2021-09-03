@@ -16,8 +16,8 @@
 
 
 //Declaração de variaveis 
-#define TIPO_DE_REDE REDE_MGERT 
-//#define TIPO_DE_REDE REDE_CASA
+//#define TIPO_DE_REDE REDE_MGERT 
+#define TIPO_DE_REDE REDE_CASA
 
 
 //Escolher do IP 
@@ -43,7 +43,7 @@ const char* PARAM_PASSWORD = "password";
 
 
 
-const char* mqtt_server = "192.168.1.122";
+const char* mqtt_server = "192.168.1.120";
 const char* mqtt_user = "admin";
 const char* mqtt_pass= "admin";
 unsigned long lastMsg = 0;
@@ -269,19 +269,20 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             Serial.printf("[%u] get Tex: %s\n", num, payload);
             String mensagem = String((char*)( payload));
             Serial << mensagem << endl;
-          /*
+          
             DynamicJsonDocument doc(200); // documento (capacidad)
-            DeserializationError error = deserializeJson(doc, mensaje);
+            DeserializationError error = deserializeJson(doc, mensagem);
             if (error) {
-              Serial.print("deserializeJson() failed: ");
-              Serial.println(error.c_str());
+              Serial << "deserializeJson() failed: " << error.c_str() << endl;
               return;
               }
             
             int estadoLed = doc["Led"]; // el estado será de 0 o 1
-            digitalWrite(Led,estadoLed);*/
+            digitalWrite(BUILTIN_LED,estadoLed);
             }          
 }
+
+
 
 
 
@@ -412,14 +413,13 @@ void loop()
     websockets.loop();
 
     client.loop();
-    
+   
     if (!client.connected()) {
       reconnect();
     }
 
     sendMessageMqtt();
 }
-
 
 
 
