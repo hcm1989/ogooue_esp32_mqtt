@@ -16,8 +16,8 @@
 
 
 //Declaração de variaveis 
-//#define TIPO_DE_REDE REDE_MGERT 
-#define TIPO_DE_REDE REDE_CASA
+#define TIPO_DE_REDE REDE_MGERT 
+//#define TIPO_DE_REDE REDE_CASA
 
 
 //Escolher do IP 
@@ -34,6 +34,7 @@ Ticker timer;
 
 const uint32_t porta_webserver = 4000;
 const uint32_t porta_websocket = 4001;
+const uint32_t porta_mqtt = 1883;
 
 
 const char* PARAM_USER = "user";
@@ -43,7 +44,7 @@ const char* PARAM_PASSWORD = "password";
 
 
 
-const char* mqtt_server = "192.168.1.120";
+const char* mqtt_server = "192.168.8.171";
 const char* mqtt_user = "admin";
 const char* mqtt_pass= "admin";
 unsigned long lastMsg = 0;
@@ -67,6 +68,9 @@ char ssid_wifi[30];
 char pw[30];
 char http_username[30];
 char http_password[20];
+
+
+int estadoLed;
 
 
 #include "connect.h"
@@ -200,12 +204,16 @@ void callback(char* topic, byte* payload, unsigned int length)
 
 
     // Switch on the LED if an 1 was received as first character
-    if ((char)payload[0] == '1') {
-      digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
+    if ((char)payload[0] == '0') {
+      estadoLed=0;
+      statusLed(estadoLed);
+      //digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
       // but actually the LED is on; this is because
       // it is active low on the ESP-01)
     } else {
-      digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
+      //digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
+      estadoLed=1;
+      statusLed(estadoLed);
     }
 
 }
@@ -273,15 +281,15 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             DynamicJsonDocument doc(200); // documento (capacidad)
             DeserializationError error = deserializeJson(doc, mensagem);
             if (error) {
-              Serial << "deserializeJson() failed: " << error.c_str() << endl;
-              return;
+                Serial << "deserializeJson() failed: " << error.c_str() << endl;
+                return;
               }
             
-            int estadoLed = doc["Led"]; // el estado será de 0 o 1
-            digitalWrite(BUILTIN_LED,estadoLed);
+             estadoLed = doc["Led"]; // el estado será de 0 o 1
+            //digitalWrite(BUILTIN_LED,estadoLed);
+              statusLed(estadoLed);
             }          
 }
-
 
 
 
@@ -301,7 +309,7 @@ void setup()
        return;
     }
 
-    client.setServer(mqtt_server, 1883);
+    client.setServer(mqtt_server, porta_mqtt); 
     client.setCallback(callback);
     
      //Leitura da configuração
@@ -402,7 +410,7 @@ void setup()
     websockets.begin();
     websockets.onEvent(webSocketEvent);
 
-   // timer.attach(2,enviarDados);
+   timer.attach(0.5,enviarDados);
     
 }
 
@@ -446,19 +454,24 @@ void ledPixel(int led_funcao)
 }
 
 
-/*
+void statusLed(int estadoLed)
+{
+  digitalWrite(BUILTIN_LED,estadoLed);
+}
+
+
+
 void enviarDados() {
 
-  if (isnan(HTTP_USERNAME) || isnan(HTTP_PASSWORD) {
+ /* if (isnan(HTTP_USERNAME) || isnan(HTTP_PASSWORD) {
     Serial << "Falha no envio dos dados"<<endl;
     return;
     }
-  String JSON_Data = "{\"Admin\":";
-          JSON_Data += HTTP_USERNAME;
-          JSON_Data += ",\"Pass\":";
-          JSON_Data += HTTP_PASSWORD;
+    */
+  String JSON_Data = "{\"Led\":";
+          JSON_Data += estadoLed;
           JSON_Data += "}";
           
    Serial.println(JSON_Data);
-   websockets.broadcastTXT(JSON_Data);  // envia datos a todos los clientes conectados
-}*/
+   websockets.broadcastTXT(JSON_Data);  // envia dados para todos os clientes ligados
+}
