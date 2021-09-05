@@ -34,8 +34,8 @@
 	<script>
 		var connection = new WebSocket('ws://'+location.hostname+':4001/');
 			
-		var estado_boton = 0;
-			
+		var estado_button = 0;
+		//var estadoLed = 0;	
 
 			document.addEventListener('DOMContentLoaded', function() 
 			{
@@ -44,29 +44,60 @@
 					M.Sidenav.init(elems);
 				
 			});
+			
+			
+			connection.onmessage = function(event){
+				
+				var datos_sensores = event.data;
+				var data = JSON.parse(datos_sensores);
+				
+				estadoLed = data.Led;
+				//document.getElementById("light-circle").innerHTML = estadoLed;
+				statusLed(estadoLed);
+				console.log(estadoLed);
+
+  
+			
+			}
 				
 				
 	
 			function button_on()
 			{
-				estado_boton = 1; 
+				estado_button = 1; 
 				console.log("Led is ON");
 				send_data();
-				document.getElementById("light-circle").style.color="#66bb6a" ; 
+				statusLed(estado_button);
+				//document.getElementById("light-circle").style.color="#66bb6a" ; 
 			}
 
 			function button_off()
 			{
-				estado_boton = 0;
+				estado_button = 0;
 				console.log("Led is OFF");
 				send_data();
-				document.getElementById("light-circle").style.color="#616161" ;
+				statusLed(estado_button);
+				//document.getElementById("light-circle").style.color="#616161" ;
 			}
 
 			function send_data()
 			{
-				var led_estado= '{"Led" :'+estado_boton+'}';
+				var led_estado= '{"Led" :'+estado_button+'}';
 				connection.send(led_estado);
+			}
+			
+			function statusLed(estado_button) 
+			{
+				if (estado_button == 1)
+				{
+					document.getElementById("light-circle").style.color="#66bb6a" ; 
+				} else 
+				{
+					document.getElementById("light-circle").style.color="#616161" ;
+				}
+				
+					
+			
 			}
 
 
