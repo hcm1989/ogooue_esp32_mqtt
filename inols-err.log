@@ -1,0 +1,354 @@
+
+
+
+
+
+
+
+Started logging.
+2021/09/10 17:45:17 logging to c:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\inols.log
+2021/09/10 17:45:17 Initial board configuration: {"ESP32S2 Dev Module" esp32:esp32:esp32s2}
+2021/09/10 17:45:17 Language server build path: C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391
+2021/09/10 17:45:17 Language server build sketch root: C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch
+2021/09/10 17:45:17 [92mIDE --> LS     CL: REQUEST initialize 0: [0m
+2021/09/10 17:45:17 IDE --> initialize 0 [93m locked[0m
+2021/09/10 17:45:17 IDE --> initialize 0 [93m unlocked[0m
+2021/09/10 17:45:17 INIT--- initializing workbench
+2021/09/10 17:45:17 INIT--- [93m locked[0m
+2021/09/10 17:45:17 [91mIDE <-- LS     CL: ANSWER UNBOUND (0): [0m
+2021/09/10 17:45:17     --> initialize(file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt)
+2021/09/10 17:45:17 running:  c:\Program Files (x86)\Arduino\arduino-1.8.13-windows\arduino-ide_2.0.0-beta.10_Windows_64bit\resources\app\node_modules\arduino-ide-extension\build\arduino-cli.exe --config-file c:\Users\Helder Mateus\.arduinoIDE\arduino-cli.yaml compile --fqbn esp32:esp32:esp32s2 --only-compilation-database --clean --source-override C:\Users\HELDER~1\AppData\Local\Temp\866896474 --build-path C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391 --format json C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt
+2021/09/10 17:45:17 [92mIDE --> LS     CL: NOTIFICATION initialized: [0m
+2021/09/10 17:45:21 arduino-cli output: {
+  "compiler_out": "",
+  "compiler_err": "xtensa-esp32s2-elf-g++: error: C:\\Users\\Helder Mateus\\AppData\\Local\\Temp\\arduino-language-server168260391/build_opt.h: No such file or directory\n",
+  "builder_result": {
+    "build_path": "C:\\Users\\Helder Mateus\\AppData\\Local\\Temp\\arduino-language-server168260391"
+  },
+  "success": false
+}
+
+2021/09/10 17:45:21 running:  c:\Program Files (x86)\Arduino\arduino-1.8.13-windows\arduino-ide_2.0.0-beta.10_Windows_64bit\resources\app\node_modules\arduino-ide-extension\build\arduino-cli.exe --config-file c:\Users\Helder Mateus\.arduinoIDE\arduino-cli.yaml config dump --format json
+2021/09/10 17:45:21 Arduino Data Dir ->  c:\Users\Helder Mateus\AppData\Local\Arduino15
+2021/09/10 17:45:21     Starting clangd: c:\Program Files (x86)\Arduino\arduino-1.8.13-windows\arduino-ide_2.0.0-beta.10_Windows_64bit\resources\app\node_modules\arduino-ide-extension\build\bin\clangd.exe -log=verbose --compile-commands-dir=C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391 -query-driver=c:\Users\Helder Mateus\AppData\Local\Arduino15\packages\**
+2021/09/10 17:45:21 logging to c:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\inols-clangd.log
+2021/09/10 17:45:21 logging to c:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\inols-clangd-err.log
+2021/09/10 17:45:21 [91mIDE     LS --> CL: REQUEST initialize 0: [0m
+2021/09/10 17:45:21 [92mIDE     LS <-- CL: ANSWER initialize 0 (0): [0m
+2021/09/10 17:45:21 [91mIDE     LS --> CL: NOTIFICATION initialized: [0m
+2021/09/10 17:45:21 INIT--- initializing workbench (done)
+2021/09/10 17:45:21 INIT--- [93m unlocked[0m
+2021/09/10 17:45:21 IDE --> initialized notif1 [93m read-locked[0m
+2021/09/10 17:45:21 IDE --> initialized notif1 notification is not propagated to clangd
+2021/09/10 17:45:21 IDE --> initialized notif1 [93m read-unlocked[0m
+2021/09/10 17:45:21 [92mIDE --> LS     CL: NOTIFICATION textDocument/didOpen: [0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 [93m locked[0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 (file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h@1 as 'cpp')
+2021/09/10 17:45:21     URI: 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h' -> 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h'
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 to clang: didOpen(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/connect.h@1 as 'cpp')
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 sent to Clang
+2021/09/10 17:45:21 [91mIDE     LS --> CL: NOTIFICATION textDocument/didOpen: [0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 Queued resfreshing document symbols
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif2 [93m unlocked[0m
+2021/09/10 17:45:21 SYLD--- [93m read-locked[0m
+2021/09/10 17:45:21 SYLD--- requesting documentSymbol for file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp
+2021/09/10 17:45:21 SYLD--- [93m read-unlocked[0m
+2021/09/10 17:45:21 [91mIDE     LS --> CL: REQUEST textDocument/documentSymbol 1: [0m
+2021/09/10 17:45:21 [92mIDE --> LS     CL: NOTIFICATION textDocument/didOpen: [0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif3 [93m locked[0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif3 (file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/ogooue_esp32_mqtt.ino@1 as 'cpp')
+2021/09/10 17:45:21     increasing .ino tracked files count: 1
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif3 to clang: didOpen(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp@1 as 'cpp')
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif3 sent to Clang
+2021/09/10 17:45:21 [92mIDE     LS <-- CL: REQUEST window/workDoneProgress/create 0: [0m
+2021/09/10 17:45:21 [91mIDE <-- LS     CL: REQUEST window/workDoneProgress/create 0: [0m
+2021/09/10 17:45:21 [91mIDE     LS --> CL: NOTIFICATION textDocument/didOpen: [0m
+2021/09/10 17:45:21 IDE --> textDocument/didOpen notif3 [93m unlocked[0m
+2021/09/10 17:45:21 [92mIDE --> LS     CL: ANSWER window/workDoneProgress/create 0 (0): [0m
+2021/09/10 17:45:21 [91mIDE     LS --> CL: ANSWER UNBOUND (0): [0m
+2021/09/10 17:45:21 [92mIDE     LS <-- CL: ANSWER textDocument/documentSymbol 1 (1): [0m
+2021/09/10 17:45:21 SYLD--- [93m read-locked[0m
+2021/09/10 17:45:21 SYLD--- error: jsonrpc2: code -32602 message: trying to get AST for non-added document
+2021/09/10 17:45:21 SYLD--- [93m read-unlocked[0m
+2021/09/10 17:45:21 SYLD--- (done)
+2021/09/10 17:45:21 [92mIDE     LS <-- CL: NOTIFICATION $/progress: TOKEN=backgroundIndexProgress BEGIN indexing [0m
+2021/09/10 17:45:21 [92mIDE     LS <-- CL: NOTIFICATION $/progress: TOKEN=backgroundIndexProgress END [0m
+2021/09/10 17:45:21 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=backgroundIndexProgress BEGIN indexing [0m
+2021/09/10 17:45:21 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=backgroundIndexProgress END [0m
+2021/09/10 17:45:22 [92mIDE     LS <-- CL: NOTIFICATION textDocument/publishDiagnostics: [0m
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 (queued)
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 [93m read-locked[0m
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 (running)
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 publishDiagnostics(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/connect.h):
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 19:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 44:4 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 47:11 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 47:28 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 49:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 50:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 53:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 53:24 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 54:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 54:35 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 56:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 60:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 61:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 62:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 63:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:24 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:28 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:38 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 0:0 - 1: fatal_too_many_errors
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22 [92mIDE     LS <-- CL: NOTIFICATION textDocument/publishDiagnostics: [0m
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 (queued)
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 [93m read-locked[0m
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 (running)
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 publishDiagnostics(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp):
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 0:9 - 1: pp_file_not_found
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 32:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 32:41 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 32:51 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 33:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 36:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 37:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 38:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 56:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 57:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 65:26 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 77:9 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 0:0 - 1: fatal_too_many_errors
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 0:9-0:20 to /not-ino:0:9-0:20
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 32:0-32:17 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:30:0-30:17
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 32:41-32:48 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:30:41-30:48
+2021/09/10 17:45:22     URI: converted 32:51-32:61 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:30:51-30:61
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 33:0-33:6 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:31:0-31:6
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 36:6-36:14 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:34:6-34:14
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 37:6-37:14 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:35:6-35:14
+2021/09/10 17:45:22     URI: converted 38:6-38:14 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:36:6-36:14
+2021/09/10 17:45:22     URI: converted 56:0-56:10 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:54:0-54:10
+2021/09/10 17:45:22     URI: converted 57:0-57:12 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:55:0-55:12
+2021/09/10 17:45:22     URI: converted 65:26-65:42 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:63:26-63:42
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 77:9-77:20 to C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\ogooue_esp32_mqtt.ino:75:9-75:20
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: converted 0:0-0:0 to /not-ino:0:0-0:0
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 to IDE: publishDiagnostics(file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/ogooue_esp32_mqtt.ino):
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 30:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 30:41 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 30:51 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 31:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 34:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 35:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 36:6 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 54:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 55:0 - 1: unknown_typename
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 63:26 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 > 75:9 - 1: undeclared_var_use
+2021/09/10 17:45:22 [91mIDE <-- LS     CL: NOTIFICATION textDocument/publishDiagnostics: [0m
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif4 [93m read-unlocked[0m
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22     URI: 'C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391\sketch\connect.h' -> 'C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt\connect.h'
+2021/09/10 17:45:22               as URI: 'file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h'
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 to IDE: publishDiagnostics(file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/connect.h):
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 19:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 44:4 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 47:11 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 47:28 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 49:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 50:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 53:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 53:24 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 54:8 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 54:35 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 56:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 60:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 61:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 62:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 63:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:12 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:24 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:28 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 64:38 - 1: undeclared_var_use
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 > 0:0 - 1: fatal_too_many_errors
+2021/09/10 17:45:22 [91mIDE <-- LS     CL: NOTIFICATION textDocument/publishDiagnostics: [0m
+2021/09/10 17:45:22 CLG <-- textDocument/publishDiagnostics notif3 [93m read-unlocked[0m
+2021/09/10 17:45:43 [92mIDE --> LS     CL: REQUEST textDocument/codeAction 1: [0m
+2021/09/10 17:45:43 IDE --> textDocument/codeAction 1 [93m read-locked[0m
+2021/09/10 17:45:43 --> codeAction(file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/ogooue_esp32_mqtt.ino:12:19)
+2021/09/10 17:45:43     --> codeAction(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp:14:19)
+2021/09/10 17:45:43 IDE --> textDocument/codeAction 1 sent to Clang
+2021/09/10 17:45:43 [91mIDE     LS --> CL: REQUEST textDocument/codeAction 2: [0m
+2021/09/10 17:45:43 [92mIDE     LS <-- CL: ANSWER textDocument/codeAction 2 (2): [0m
+2021/09/10 17:45:43 IDE --> textDocument/codeAction 1 Queued check document symbols
+2021/09/10 17:45:43 SYCK--- [93m read-locked[0m
+2021/09/10 17:45:43 SYCK--- requesting documentSymbol for file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp
+2021/09/10 17:45:43 SYCK--- [93m read-unlocked[0m
+2021/09/10 17:45:43 [91mIDE     LS --> CL: REQUEST textDocument/documentSymbol 3: [0m
+2021/09/10 17:45:43     <-- codeAction(0 elements)
+2021/09/10 17:45:43 <-- codeAction(0 elements)
+2021/09/10 17:45:43 IDE --> textDocument/codeAction 1 [93m read-unlocked[0m
+2021/09/10 17:45:43 [91mIDE <-- LS     CL: ANSWER UNBOUND (1): [0m
+2021/09/10 17:45:43 [92mIDE     LS <-- CL: ANSWER textDocument/documentSymbol 3 (3): [0m
+2021/09/10 17:45:43 SYCK--- [93m read-locked[0m
+2021/09/10 17:45:43 SYCK---    symbol: Function notFound 85:0-88:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void notFound(AsyncWebServerRequest *request) 
+2021/09/10 17:45:43 SYCK---    symbol: Function hexStr 92:0-100:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> String hexStr(const unsigned long &h, const byte &l = 8) 
+2021/09/10 17:45:43 SYCK---    symbol: Function ipStr 104:0-113:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> String ipStr(const IPAddress &ip) 
+2021/09/10 17:45:43 SYCK---    symbol: Function deviceID 117:0-121:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> String deviceID() 
+2021/09/10 17:45:43 SYCK---    symbol: Function configReset 126:0-134:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void  configReset() 
+2021/09/10 17:45:43 SYCK---    symbol: Function configRead 138:0-166:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> boolean configRead() 
+2021/09/10 17:45:43 SYCK---    symbol: Function configSave 170:0-194:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> boolean configSave() 
+2021/09/10 17:45:43 SYCK---    symbol: Function callback 199:0-220:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void callback(char* topic, byte* payload, unsigned int length) 
+2021/09/10 17:45:43 SYCK---    symbol: Function reconnect 224:0-245:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void reconnect() 
+2021/09/10 17:45:43 SYCK---    symbol: Function sendMessageMqtt 249:0-260:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void sendMessageMqtt()
+2021/09/10 17:45:43 SYCK---    symbol: Function webSocketEvent 264:0-293:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
+2021/09/10 17:45:43 SYCK---    symbol: Function setup 298:0-446:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void setup()
+2021/09/10 17:45:43 SYCK---    symbol: Function loop 450:0-462:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void loop() 
+2021/09/10 17:45:43 SYCK---    symbol: Function ledPixel 466:0-486:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void ledPixel(int led_funcao)
+2021/09/10 17:45:43 SYCK---    symbol: Function statusLed 490:0-493:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void statusLed(int estadoLed)
+2021/09/10 17:45:43 SYCK---    symbol: Function enviarDados 497:0-511:1
+2021/09/10 17:45:43 SYCK---      TRIMMED> void enviarDados() 
+2021/09/10 17:45:43 SYCK--- function symbols change detected, triggering sketch rebuild!
+2021/09/10 17:45:43 SYCK--- [93m read-unlocked[0m
+2021/09/10 17:45:43 SYCK--- (done)
+2021/09/10 17:45:45 RBLD---[93m locked[0m
+2021/09/10 17:45:45     --> RE-initialize()
+2021/09/10 17:45:45 [91mIDE <-- LS     CL: REQUEST window/workDoneProgress/create 1: [0m
+2021/09/10 17:45:45 [92mIDE --> LS     CL: ANSWER window/workDoneProgress/create 1 (1): [0m
+2021/09/10 17:45:45 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild BEGIN Building sketch [0m
+2021/09/10 17:45:45 running:  c:\Program Files (x86)\Arduino\arduino-1.8.13-windows\arduino-ide_2.0.0-beta.10_Windows_64bit\resources\app\node_modules\arduino-ide-extension\build\arduino-cli.exe --config-file c:\Users\Helder Mateus\.arduinoIDE\arduino-cli.yaml compile --fqbn esp32:esp32:esp32s2 --only-compilation-database --clean --source-override C:\Users\HELDER~1\AppData\Local\Temp\963787761 --build-path C:\Users\Helder Mateus\AppData\Local\Temp\arduino-language-server168260391 --format json C:\Users\Helder Mateus\Desktop\ogooue_esp32_mqtt
+2021/09/10 17:45:45 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling. 0%[0m
+2021/09/10 17:45:45 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling.. 0%[0m
+2021/09/10 17:45:46 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling... 0%[0m
+2021/09/10 17:45:46 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling. 0%[0m
+2021/09/10 17:45:47 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling.. 0%[0m
+2021/09/10 17:45:47 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling... 0%[0m
+2021/09/10 17:45:47 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild REPORT compiling. 0%[0m
+2021/09/10 17:45:48 arduino-cli output: {
+  "compiler_out": "",
+  "compiler_err": "xtensa-esp32s2-elf-g++: error: C:\\Users\\Helder Mateus\\AppData\\Local\\Temp\\arduino-language-server168260391/build_opt.h: No such file or directory\n",
+  "builder_result": {
+    "build_path": "C:\\Users\\Helder Mateus\\AppData\\Local\\Temp\\arduino-language-server168260391"
+  },
+  "success": false
+}
+
+2021/09/10 17:45:48 [91mIDE     LS --> CL: NOTIFICATION textDocument/didChange: [0m
+2021/09/10 17:45:48 RBLD---[93m unlocked[0m
+2021/09/10 17:45:48 [91mIDE <-- LS     CL: NOTIFICATION $/progress: TOKEN=arduinoLanguageServerRebuild END done[0m
+2021/09/10 17:46:08 [92mIDE --> LS     CL: REQUEST textDocument/hover 2: [0m
+2021/09/10 17:46:08 IDE --> textDocument/hover 2 [93m read-locked[0m
+2021/09/10 17:46:08 --> hover(file:///c%3A/Users/Helder%20Mateus/Desktop/ogooue_esp32_mqtt/ogooue_esp32_mqtt.ino:42:23)
+2021/09/10 17:46:08     --> hover(file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp:44:23)
+2021/09/10 17:46:08 IDE --> textDocument/hover 2 sent to Clang
+2021/09/10 17:46:08 [91mIDE     LS --> CL: REQUEST textDocument/hover 4: [0m
+2021/09/10 17:46:08 [92mIDE     LS <-- CL: ANSWER textDocument/hover 4 (4): [0m
+2021/09/10 17:46:08 IDE --> textDocument/hover 2 Queued resfreshing document symbols
+2021/09/10 17:46:08 IDE --> textDocument/hover 2 [93m read-unlocked[0m
+2021/09/10 17:46:08 [91mIDE <-- LS     CL: ANSWER UNBOUND (2): [0m
+2021/09/10 17:46:08 SYLD--- [93m read-locked[0m
+2021/09/10 17:46:08 SYLD--- requesting documentSymbol for file:///C:/Users/Helder%20Mateus/AppData/Local/Temp/arduino-language-server168260391/sketch/ogooue_esp32_mqtt.ino.cpp
+2021/09/10 17:46:08 SYLD--- [93m read-unlocked[0m
+2021/09/10 17:46:08 [91mIDE     LS --> CL: REQUEST textDocument/documentSymbol 5: [0m
+2021/09/10 17:46:08 [92mIDE     LS <-- CL: ANSWER textDocument/documentSymbol 5 (5): [0m
+2021/09/10 17:46:08 SYLD--- [93m read-locked[0m
+2021/09/10 17:46:08 SYLD---    symbol: Function notFound 85:0-88:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void notFound(AsyncWebServerRequest *request) 
+2021/09/10 17:46:08 SYLD---    symbol: Function hexStr 92:0-100:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> String hexStr(const unsigned long &h, const byte &l = 8) 
+2021/09/10 17:46:08 SYLD---    symbol: Function ipStr 104:0-113:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> String ipStr(const IPAddress &ip) 
+2021/09/10 17:46:08 SYLD---    symbol: Function deviceID 117:0-121:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> String deviceID() 
+2021/09/10 17:46:08 SYLD---    symbol: Function configReset 126:0-134:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void  configReset() 
+2021/09/10 17:46:08 SYLD---    symbol: Function configRead 138:0-166:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> boolean configRead() 
+2021/09/10 17:46:08 SYLD---    symbol: Function configSave 170:0-194:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> boolean configSave() 
+2021/09/10 17:46:08 SYLD---    symbol: Function callback 199:0-220:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void callback(char* topic, byte* payload, unsigned int length) 
+2021/09/10 17:46:08 SYLD---    symbol: Function reconnect 224:0-245:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void reconnect() 
+2021/09/10 17:46:08 SYLD---    symbol: Function sendMessageMqtt 249:0-260:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void sendMessageMqtt()
+2021/09/10 17:46:08 SYLD---    symbol: Function webSocketEvent 264:0-293:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
+2021/09/10 17:46:08 SYLD---    symbol: Function setup 298:0-446:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void setup()
+2021/09/10 17:46:08 SYLD---    symbol: Function loop 450:0-462:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void loop() 
+2021/09/10 17:46:08 SYLD---    symbol: Function ledPixel 466:0-486:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void ledPixel(int led_funcao)
+2021/09/10 17:46:08 SYLD---    symbol: Function statusLed 490:0-493:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void statusLed(int estadoLed)
+2021/09/10 17:46:08 SYLD---    symbol: Function enviarDados 497:0-511:1
+2021/09/10 17:46:08 SYLD---      TRIMMED> void enviarDados() 
+2021/09/10 17:46:08 SYLD--- [93m read-unlocked[0m
+2021/09/10 17:46:08 SYLD--- (done)
+2021/09/10 17:46:11 [92mIDE --> LS     CL: REQUEST shutdown 3: [0m
+2021/09/10 17:46:11 IDE --> shutdown 3 [93m read-locked[0m
+2021/09/10 17:46:11 IDE --> shutdown 3 sent to Clang
+2021/09/10 17:46:11 [91mIDE     LS --> CL: REQUEST shutdown 6: [0m
+2021/09/10 17:46:11 [92mIDE     LS <-- CL: ANSWER shutdown 6 (6): [0m
+2021/09/10 17:46:11 IDE --> shutdown 3 [93m read-unlocked[0m
+2021/09/10 17:46:11 [91mIDE <-- LS     CL: ANSWER UNBOUND (3): [0m
+2021/09/10 17:46:11 [92mIDE --> LS     CL: NOTIFICATION exit: [0m
+2021/09/10 17:46:11 IDE --> exit notif4 [93m read-locked[0m
+2021/09/10 17:46:11 IDE --> exit notif4 sent to Clang
+2021/09/10 17:46:11 [91mIDE     LS --> CL: NOTIFICATION exit: [0m
+2021/09/10 17:46:11 IDE --> exit notif4 [93m read-unlocked[0m
+2021/09/10 17:46:11 Lost connection with clangd!
+2021/09/10 17:46:11 removing buildpath

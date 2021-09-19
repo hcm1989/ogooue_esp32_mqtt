@@ -16,8 +16,8 @@
 
 
 //Declaração de variaveis 
-#define TIPO_DE_REDE REDE_MGERT 
-//#define TIPO_DE_REDE REDE_CASA
+//#define TIPO_DE_REDE REDE_MGERT 
+#define TIPO_DE_REDE REDE_CASA
 
 
 //Escolher do IP 
@@ -56,6 +56,7 @@ WiFiClient espClient;
 PubSubClient client(espClient);
 
 bool wifi_config = false;
+bool errorLogin = false;
 
 
 #define BUILTIN_LED 14
@@ -72,6 +73,8 @@ char http_password[20];
 
 int estadoLed;
 
+String admin;
+String password_login;
 
 #include "connect.h"
 
@@ -84,6 +87,13 @@ WebSocketsServer websockets(porta_websocket);
 void notFound(AsyncWebServerRequest *request) 
 {
     request->send(404, "text/plain", "Not found");
+}
+
+
+
+void notFile(AsyncWebServerRequest *request) 
+{
+    request->send(505, "text/plain", "Not load file");
 }
 
 
@@ -317,31 +327,31 @@ void setup()
 
      configSave();
 
-
-    Serial << "Teste Identicficação: " +String(http_username) << endl;
+//apagar Serial**
+    Serial << "Teste Identicficação: " +String(http_username) << endl; 
+    // HTML autenticação 
     server.on("/", HTTP_GET, [](AsyncWebServerRequest * request)
     { 
         request->send(SPIFFS, "/homeIndex.html", "text/html"); 
     });
 
-    server.on("/login", HTTP_POST, [](AsyncWebServerRequest *request){
-        String admin;
-        String password;
+    //HTML dashboard
+    server.on("/dashboard", HTTP_POST, [](AsyncWebServerRequest *request){
+
         if (request->hasParam(PARAM_USER, true)) {
             admin = request->getParam(PARAM_USER, true)->value();
         }
         if (request->hasParam(PARAM_PASSWORD, true)) {
-            password = request->getParam(PARAM_PASSWORD, true)->value();
-        }else {
+            password_login = request->getParam(PARAM_PASSWORD, true)->value();
+        }/*else {
             admin = "Administrador Invalido";
             password = "Password Invalida";
-        }
+            server.onNotFound(notFound);
+            Serial << "AQUI 2"<< endl;// apagar
+        }*/
         
-        if(String(http_username) == admin && String(http_password) == password){
-   /*       request->send(SPIFFS, "/dashboard.html", "text/html");
-          Serial << admin << endl;
-          Serial << password << endl;
-  */
+        if(String(http_username) == admin && String(http_password) == password_login){
+
           File file = SPIFFS.open("/dashboard.html", "r");
             if (file) {
               file.setTimeout(100);
@@ -353,6 +363,7 @@ void setup()
               s.replace(F("#ip#")       , ipStr(IP));
               s.replace(F("#porta_webserver#")       , String(porta_webserver));
               s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#porta_websocket#")       , String(porta_websocket));
               
               /*Serial.println(s);   
               Enviar os dados
@@ -363,16 +374,89 @@ void setup()
      
               /*log("Home - Cliente: " + ipStr(server.client().remoteIP()) +
               (server.uri() != "/" ? " [" + server.uri() + "]" : ""));*/
-          } else {
-              server.onNotFound(notFound);
-          }   
+              
+              //File file = SPIFFS.open("/update.html", "r");
+              
+            } 
+            else {
+              server.onNotFound(notFile);
+            }   
         }
-        else{
+        else {
           request->send(SPIFFS, "/errorLogin.html", "text/html");
-          Serial << "Nome do Administrador invalido e Password invalida" << endl;
         }
-    });    
+    });
+/*
+    server.on("/update", HTTP_GET, [](AsyncWebServerRequest *request){
+      request->send(SPIFFS, "/update.html", "text/html"); 
+    });
 
+*/
+    server.on("/user", HTTP_GET, [](AsyncWebServerRequest *request){
+        if(String(http_username) == admin && String(http_password) == password_login){
+
+        File file = SPIFFS.open("/user.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo dinâmico;
+              s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#http_password#")       , http_password);
+
+              //Enviar os dados
+              request->send(200, F("text/html"), s);
+            } 
+            else {
+              server.onNotFound(notFile);
+            }   
+        } 
+        else {
+            request->send(SPIFFS, "/errorLogin.html", "text/html");
+         }
+    });
+
+
+
+    server.on("/userConfig", HTTP_POST, [](AsyncWebServerRequest *request){
+      //request->send(SPIFFS, "/update.html", "text/html"); 
+        String admin_Config;
+        String password_Config;
+        String s;
+        //Alteração do username
+        if (request->hasParam(PARAM_USER, true)) {
+            admin_Config = request->getParam(PARAM_USER, true)->value();
+            Serial <<"Novo nome do user:" << admin_Config << endl;
+            s = admin_Config;
+            s.trim();
+            strlcpy(http_username, s.c_str(), sizeof(http_username));
+        }
+        //Alteração da password
+        if (request->hasParam(PARAM_PASSWORD, true)) {
+            password_Config = request->getParam(PARAM_PASSWORD, true)->value();
+            Serial <<"Nova password:" << password_Config << endl;
+            s = password_Config;
+            s.trim();
+            if (s != "") {
+              strlcpy(http_password, s.c_str(), sizeof(http_password));
+            }
+        }
+
+
+            if (configSave()) {
+      request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Configuração salva.');history.back()</script></html>"));
+      //Serial "ConfigSave - Cliente: " << ipStr(server.client().remoteIP()) << endl;
+    } else {
+      request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Falha salvando configuração.');history.back()</script></html>"));
+      Serial <<"ConfigSave - ERRO salvando Config" <<endl;
+    }
+
+    
+    });
+    
+
+
+    
     server.on("/logoOgooue", HTTP_GET, [](AsyncWebServerRequest * request) 
     {
         request->send(SPIFFS, "/image/logo.png", "image/png");
@@ -410,7 +494,7 @@ void setup()
     websockets.begin();
     websockets.onEvent(webSocketEvent);
 
-   timer.attach(0.5,enviarDados);
+   //timer.attach(0.5,enviarDados);
     
 }
 
@@ -426,7 +510,8 @@ void loop()
       reconnect();
     }
 
-    sendMessageMqtt();*/
+    sendMessageMqtt();
+*/
 }
 
 
@@ -454,6 +539,7 @@ void ledPixel(int led_funcao)
 }
 
 
+
 void statusLed(int estadoLed)
 {
   digitalWrite(BUILTIN_LED,estadoLed);
@@ -461,7 +547,8 @@ void statusLed(int estadoLed)
 
 
 
-void enviarDados() {
+void enviarDados() 
+{
 
  /* if (isnan(HTTP_USERNAME) || isnan(HTTP_PASSWORD) {
     Serial << "Falha no envio dos dados"<<endl;

@@ -11,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <script type="text/javascript" src="materialize.js"></script>
     <title>Ogooué - Iniciar a sessão</title>
+	
 
 </head>
 <body style="background:#F2F2F2">
@@ -28,7 +29,7 @@
           <div class="card white" style="border-radius:10px">
             <div class="card-content white-black" >
                 <div class="row">
-                <form  action="/login" method="post" enctype="multipart/form-data">
+                <form  action="/dashboard" method="post" enctype="multipart/form-data">
                   <div class="input-field col s12">
                     <input id="admin" type="text" class="validate" name="user">
                     <label for="admin">Administrador</label>
@@ -60,29 +61,6 @@
       </div>
     </div>
 	
-<script>
-	var connection = new WebSocket('ws://'+location.hostname+':4001/');
-	
-	
-	function button_on()
-	{
-	  estado_boton = 1; 
-	  console.log("Led is ON");
-	  send_data();
-	}
 
-	function button_off()
-	{
-	  estado_boton = 0;
-	console.log("Led is OFF");
-	send_data();
-	}
-
-	function send_data()
-	{
-	  var led_estado= '{"Led" :'+estado_boton+'}';
-	  connection.send(led_estado);
-	}
-</script>
 </body>
 </html>

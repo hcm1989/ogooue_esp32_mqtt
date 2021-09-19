@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script type="text/javascript" src="materialize.js"></script>
+	<title>Ogooué Administrador</title>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	
+	<style>
+		header, main, footer {
+		padding-left: 300px;
+		}
+
+		@media only screen and (max-width : 992px) {
+			header, main, footer {
+			padding-left: 0;
+			}	
+		}
+		
+		#navcolor{
+		background:#fff;
+		}
+		
+	</style>
+	
+	
+	<script>
+	var connection = new WebSocket('ws://'+location.hostname+':4001/');
+	var temperatura = 0;
+	var humedad = 0;
+		document.addEventListener('DOMContentLoaded', function() {
+
+		var elems = document.querySelectorAll('.sidenav');
+		M.Sidenav.init(elems);
+		
+		});
+		
+		
+		connection.onmessage = function(event){
+
+			var dados = event.data;
+			var data = JSON.parse(dados);
+			temperatura = data.Admin;
+			humedad = data.Pass;
+			document.getElementById("temp_meter").value = temperatura;
+			document.getElementById("temp_value").innerHTML = temperatura;
+			document.getElementById("hum_meter").value = humedad;
+			document.getElementById("hum_value").innerHTML = humedad;
+			console.log(temperatura);
+			console.log(humedad);
+		}
+		
+		document.addEventListener('DOMContentLoaded', function() {
+			var elems = document.querySelectorAll('.modal');
+			var instances = M.Modal.init(elems);
+		});
+		
+			function button_save()
+			{
+				document.getElementById('admin_form').submit();
+				console.log("aqui");
+			}		
+
+	</script>
+
+</head>
+<body>
+
+
+<header>
+
+
+
+  <nav id="navcolor"> 
+   <div class="nav-wrapper">
+		<a class="brand-logo center"><span style="color:#616161">Administrador</span></a>
+		
+		<ul class="right hide-on-med-and-down">
+			<li><a href="/user"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
+			<li><a href="#!"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
+		</ul>
+	</div>
+  </nav>
+
+  <ul id="slide-out" class="sidenav sidenav-fixed">
+    <li>
+	<div class="center">
+	<div class="user-view" class="center">
+ 
+        <img class="responsive-img" src="logoOgooue" width="150">
+   
+  </div>
+    </div>
+	</li>
+    <li><div class="divider"></div></li>
+    <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
+    <li><a class="waves-effect" href="/user"><i class="material-icons">manage_accounts</i>Administrador</a></li>
+	<li><a class="waves-effect" href="#!"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+  </ul>
+  <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    
+	     
+</header>
+
+<main>
+
+
+
+<div class="container">
+	
+	<div class="row">
+		<form  action="/userConfig" method="post" id="admin_form" >
+		  <div class="row">
+			<div class="input-field col s6">
+			  <input placeholder="" id="admin" type="text" name="user" value="#http_username#">
+			  <label for="admin">Administrador</label>
+			</div>
+			<div class="input-field col s6">
+			  <input  id="password" type="password" type="password" name="password" >
+			  <label for="password">Palavra-passe</label>
+			</div>
+		  </div>
+		  
+		  <div class="center">
+			<div class="input-field col s12">
+				<!-- Modal Trigger -->
+				<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
+			</div>
+		  </div>
+		  
+		</form>
+  
+  
+<!-- Modal Structure -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <h5>Administrador</h5>
+      <p>Gravar a alteração?</p>
+    </div>
+    <div class="modal-footer">
+	  <a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save()">Sim</a>
+	  <a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+      
+    </div>
+  </div>
+
+
+  </div>
+            
+</div>
+
+
+
+</main>
+
+
+
+</body>
+</html>
