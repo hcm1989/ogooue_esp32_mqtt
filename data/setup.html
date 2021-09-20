@@ -80,10 +80,10 @@
 
   <nav id="navcolor"> 
    <div class="nav-wrapper">
-		<a class="brand-logo center"><span style="color:#616161">Administrador</span></a>
+		<a class="brand-logo center"><span style="color:#616161">Definições</span></a>
 		
 		<ul class="right hide-on-med-and-down">
-			<li><a href="/user"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
+			<li><a href="/setup"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
 			<li><a href="#!"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
 		</ul>
 	</div>
@@ -101,8 +101,8 @@
 	</li>
     <li><div class="divider"></div></li>
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
-    <li><a class="waves-effect" href="/user"><i class="material-icons">manage_accounts</i>Administrador</a></li>
-	<li><a class="waves-effect" href="#!"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="#!"><i class="material-icons">edit_note</i>Estados</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
@@ -117,43 +117,51 @@
 <div class="container">
 	
 	<div class="row">
-		<form  action="/userConfig" method="post" id="admin_form" >
-		  <div class="row">
-			<div class="input-field col s6">
-			  <input placeholder="" id="admin" type="text" name="user" value="#http_username#">
-			  <label for="admin">Administrador</label>
-			</div>
-			<div class="input-field col s6">
-			  <input  id="password" type="password" type="password" name="password" >
-			  <label for="password">Palavra-passe</label>
-			</div>
-		  </div>
-		  
-		  <div class="center">
-			<div class="input-field col s12">
-				<!-- Modal Trigger -->
-				<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
-			</div>
-		  </div>
-		  
-		</form>
-  
-  
-<!-- Modal Structure -->
-  <div id="modal1" class="modal">
-    <div class="modal-content">
-      <h5>Administrador</h5>
-      <p>Gravar a alteração?</p>
-    </div>
-    <div class="modal-footer">
-	  <a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save()">Sim</a>
-	  <a  class="modal-close waves-effect waves-green btn-flat">Não</a>
-      
-    </div>
-  </div>
+		<div class="col s12">
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">Conta</span>
+						<div class="row">
+						<form  action="/userConfig" method="post" id="admin_form" >
+						  <div class="row">
+							<div class="input-field col s6">
+							  <input placeholder="" id="admin" type="text" name="user" value="#http_username#">
+							  <label for="admin">Administrador</label>
+							</div>
+							<div class="input-field col s6">
+							  <input  id="password" type="password" type="password" name="password" >
+							  <label for="password">Palavra-passe</label>
+							</div>
+						  </div>
+						  
+						  <div class="center">
+								<!-- Modal Trigger -->
+								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
+						  </div>
+						  
+						</form>
+						</div>
+				</div>
+			</div>			  
+		</div>
+	
+		  <!-- Modal Structure -->
+	  <div id="modal1" class="modal">
+		<div class="modal-content">
+		  <h5>Conta</h5>
+		  <p>Gravar a alteração?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save()">Sim</a>
+		</div>
+	  </div>
 
 
   </div>
+  
+  
+
             
 </div>
 

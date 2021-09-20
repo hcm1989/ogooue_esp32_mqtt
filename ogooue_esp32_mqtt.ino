@@ -392,10 +392,10 @@ void setup()
     });
 
 */
-    server.on("/user", HTTP_GET, [](AsyncWebServerRequest *request){
+    server.on("/setup", HTTP_GET, [](AsyncWebServerRequest *request){
         if(String(http_username) == admin && String(http_password) == password_login){
 
-        File file = SPIFFS.open("/user.html", "r");
+        File file = SPIFFS.open("/setup.html", "r");
             if (file) {
               file.setTimeout(100);
               String s = file.readString();
@@ -419,14 +419,13 @@ void setup()
 
 
     server.on("/userConfig", HTTP_POST, [](AsyncWebServerRequest *request){
-      //request->send(SPIFFS, "/update.html", "text/html"); 
+      if(String(http_username) == admin && String(http_password) == password_login){
         String admin_Config;
         String password_Config;
         String s;
         //Alteração do username
         if (request->hasParam(PARAM_USER, true)) {
             admin_Config = request->getParam(PARAM_USER, true)->value();
-            Serial <<"Novo nome do user:" << admin_Config << endl;
             s = admin_Config;
             s.trim();
             strlcpy(http_username, s.c_str(), sizeof(http_username));
@@ -434,7 +433,6 @@ void setup()
         //Alteração da password
         if (request->hasParam(PARAM_PASSWORD, true)) {
             password_Config = request->getParam(PARAM_PASSWORD, true)->value();
-            Serial <<"Nova password:" << password_Config << endl;
             s = password_Config;
             s.trim();
             if (s != "") {
@@ -442,16 +440,18 @@ void setup()
             }
         }
 
-
-            if (configSave()) {
-      request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Configuração salva.');history.back()</script></html>"));
-      //Serial "ConfigSave - Cliente: " << ipStr(server.client().remoteIP()) << endl;
-    } else {
-      request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Falha salvando configuração.');history.back()</script></html>"));
-      Serial <<"ConfigSave - ERRO salvando Config" <<endl;
-    }
-
-    
+  
+        if (configSave()) {
+          request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Alteração realizada com sucesso.');history.back()</script></html>"));
+        } 
+        else {
+          request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('Erro ao salvar a alteração.');history.back()</script></html>"));
+        }
+      }
+      else {
+        request->send(SPIFFS, "/errorLogin.html", "text/html");
+      }
+   
     });
     
 
