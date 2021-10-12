@@ -1,0 +1,28 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=auto">
+  <title>Ogooué Reinicar</title>
+  <link href="css" rel="stylesheet">
+  <script>
+    var t = 15;
+
+    function decT() {
+      t--;
+      document.getElementById("time").innerHTML = t;
+      if (t == 0) {
+        window.location = "/";
+      } else {
+        window.setTimeout("decT()", 1000);
+      }
+    }
+  </script>
+</head>
+<body onLoad="decT()">
+  <h1 style="text-align: center;">A carregar as configurações!</h1>
+  <h3 style="text-align: center;">Reiniciar... <br>
+  Aguarde <span id="time">20</span> segundos
+ 
+  </h3>
+</body>
+</html>

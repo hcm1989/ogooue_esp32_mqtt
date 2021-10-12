@@ -35,6 +35,7 @@
 	var connection = new WebSocket('ws://'+location.hostname+':4001/');
 	var temperatura = 0;
 	var humedad = 0;
+	
 		document.addEventListener('DOMContentLoaded', function() {
 
 		var elems = document.querySelectorAll('.sidenav');
@@ -65,8 +66,36 @@
 			function button_save()
 			{
 				document.getElementById('admin_form').submit();
-				console.log("aqui");
-			}		
+			}
+
+			function button_save_network()
+			{
+				document.getElementById('network_wifi_form').submit();
+			}	
+
+			function button_save_connection()
+			{
+				document.getElementById('connection_form').submit();
+			}
+
+			
+			function button_off_ipEstatico()
+			{
+				document.getElementById('ip').disabled = true;
+				document.getElementById('subnet').disabled = true;
+				document.getElementById('gateway').disabled = true;
+				document.getElementById('dnsserver').disabled = true;
+				
+			}
+			
+			function button_on_ipEstatico()
+			{
+				document.getElementById('ip').disabled = false;
+				document.getElementById('subnet').disabled = false;
+				document.getElementById('gateway').disabled = false;
+				document.getElementById('dnsserver').disabled = false;
+			}
+			
 
 	</script>
 
@@ -93,16 +122,16 @@
     <li>
 	<div class="center">
 	<div class="user-view" class="center">
- 
+		<a href="/dashboard">
         <img class="responsive-img" src="logoOgooue" width="150">
-   
+		</a>
   </div>
     </div>
 	</li>
     <li><div class="divider"></div></li>
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
-	<li><a class="waves-effect" href="#!"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/statusTest"><i class="material-icons">edit_note</i>Estados</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
@@ -123,7 +152,6 @@
 					<span class="card-title" style="color:black">Conta</span>
 						<div class="row">
 						<form  action="/userConfig" method="post" id="admin_form" >
-						  <div class="row">
 							<div class="input-field col s6">
 							  <input placeholder="" id="admin" type="text" name="user" value="#http_username#">
 							  <label for="admin">Administrador</label>
@@ -132,17 +160,142 @@
 							  <input  id="password" type="password" type="password" name="password" >
 							  <label for="password">Palavra-passe</label>
 							</div>
-						  </div>
-						  
-						  <div class="center">
+							<div class="right">
 								<!-- Modal Trigger -->
 								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
-						  </div>
-						  
+							</div>
 						</form>
 						</div>
 				</div>
-			</div>			  
+			</div>
+
+
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">Rede Wifi</span>
+						<div class="row">
+						<form  action="/networkConfig" method="post" id="network_wifi_form">
+							<div class="input-field col s6">
+								<input id="ssid" type="text"  name="ssid_config" value="#ssid_wifi#">
+								<label for="ssid">SSID</label>
+							</div>
+							<div class="input-field col s6">
+								<input id="password" type="password"  type="password" name="password_wifi_config">
+								<label for="password">Palavra-passe</label>
+							</div>
+							
+							<div class="input-field col s12">
+								<p>
+								  <label>
+									<input name="ip_config" type="radio" onclick= "button_off_ipEstatico()" value="0"#radioDCHP# checked />
+									<span>IP Automatico</span>
+								  </label>
+								</p>
+								
+								<p>
+								  <label>
+									<input name="ip_config" type="radio" onclick= "button_on_ipEstatico()" value="1"#radioEstatico#/>
+									<span>IP Estatico</span>
+								  </label>
+								</p>
+							</div>
+							
+							
+							<div class="input-field col s6">
+								<input id="ip" type="text"  name="ip_estatico" value="#ipEst#">
+								<label for="ip">IP</label>
+							</div>
+							<div class="input-field col s6">
+								<input id="subnet" type="text"  name="subnet_config" value="#subnet#">
+								<label for="subnet">Subnet</label>
+							</div>
+							<div class="input-field col s6">
+								<input id="gateway" type="text"  name="gateway_config" value="#gateway#">
+								<label for="gateway">Gateway</label>
+							</div>
+							<div class="input-field col s6">
+								<input id="dnsserver" type="text"  name="dnsserver_config" value="#dnsserver#">
+								<label for="dnsserver">DNServer</label>
+							</div>
+							
+							<div class="input-field col s6">
+								<input id="ssidSoftap" type="text"  name="id_config" value="#id#">
+								<label for="ssidSoftap">SSID softAP</label>
+							</div>
+							<div class="input-field col s6">
+							<p>
+								<label for="softap">WiFi softAP</label>
+							</p>
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox" name="softap_config" value="1"#configSoftAp# >
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div><br>
+							</div>
+							
+
+							
+
+							<div class="right">
+								<!-- Modal Trigger -->
+								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal2">Gravar</a>
+							</div>
+						</form>
+						</div>
+				</div>
+			</div>
+
+
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">Comunicação MQTT</span>
+						<div class="row">
+						<form  action="/connectionConfig" method="post" id="connection_form" >
+							<div class="input-field col s6">
+							  <input placeholder="" id="portMqtt" type="number" name="port_mqtt_config" value="#portMqtt#">
+							  <label for="portMqtt">Porta </label>
+							</div>
+							<div class="input-field col s6">
+							  <input placeholder="" id="ipMqtt" type="text" name="ip_mqtt_config" value="#ipMqtt#">
+							  <label for="ipMqtt">IP </label>
+							</div>
+							<div class="input-field col s6">
+							  <input placeholder="" id="userMqtt" type="text" name="user_mqtt_config" value="#userMqtt#">
+							  <label for="userMqtt">Utilizador </label>
+							</div>
+							<div class="input-field col s6">
+							  <input  id="passwordMqtt" type="password" type="password" name="pw_mqtt_config" >
+							  <label for="passwordMqtt">Palavra-passe </label>
+							</div>
+							<div class="input-field col s6">
+							<p>
+							<label for="ssid">Ativação</label>
+							</p>
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox" name="checkMqtt_config" value="1"#checkConfigMqtt#>
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div>
+							</div>
+							<div class="input-field col s12">
+							<div class="right">
+								<!-- Modal Trigger -->
+								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal3">Gravar</a>
+							</div>
+							</div>
+
+						</form>
+						</div>
+				</div>
+			</div>	
+
+			
 		</div>
 	
 		  <!-- Modal Structure -->
@@ -156,20 +309,38 @@
 			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save()">Sim</a>
 		</div>
 	  </div>
+	  
+	  
+	  <div id="modal2" class="modal">
+		<div class="modal-content">
+		  <h5>Rede</h5>
+		  <p>Gravar a alteração?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save_network()">Sim</a>
+		</div>
+	  </div>
+	  
+	  
+	  <div id="modal3" class="modal">
+		<div class="modal-content">
+		  <h5>Comunicação MQTT</h5>
+		  <p>Gravar a alteração?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save_connection()">Sim</a>
+		</div>
+	  </div>
 
 
   </div>
-  
-  
-
-            
 </div>
 
 
 
 </main>
-
-
 
 </body>
 </html>

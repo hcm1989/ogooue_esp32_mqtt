@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script type="text/javascript" src="materialize.js"></script>
+	<title>Ogooué Administrador</title>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	
+	<style>
+		header, main, footer {
+		padding-left: 300px;
+		}
+
+		@media only screen and (max-width : 992px) {
+			header, main, footer {
+			padding-left: 0;
+			}	
+		}
+		
+		#navcolor{
+		background:#fff;
+		}
+		
+	</style>
+	
+	
+	<script>
+		var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
+		
+		var clicked=false;
+		var estado_button = 0;
+		
+		var clicked_6=false;
+		var estado_button_6 = 0;
+		
+		var clicked_7=false;
+		var estado_button_7 = 0;
+		
+		
+			function button_on_6()
+			{
+				if(!clicked_6){
+					clicked_6 = true;
+					estado_button_6 = 1;
+					console.log("Led 6 is ON"); 
+					send_data_6();
+					document.getElementById("light-circle-6").style.color="#66bb6a" ;
+					document.getElementById("btn_6").innerText="On";
+				}else{
+					clicked_6 = false;
+					estado_button_6 = 0;
+					console.log("Led 6 is off");
+					send_data_6();
+					document.getElementById("light-circle-6").style.color="#616161" ;
+				    document.getElementById("btn_6").innerText="Off";
+				}
+			}
+			
+			function send_data_6()
+			{
+				var led_estado_6= '{"Input6" :'+estado_button_6+'}';
+				connection.send(led_estado_6);
+			}
+
+
+			function button_on_7()
+			{
+				if(!clicked_7){
+					clicked_7 = true;
+					estado_button_7 = 1;
+					console.log("Led 7 is ON"); 
+					send_data_7();
+					document.getElementById("light-circle-7").style.color="#66bb6a" ;
+					document.getElementById("btn_7").innerText="On";
+				}else{
+					clicked_7 = false;
+					estado_button_7 = 0;
+					console.log("Led 7 is off");
+					send_data_7();
+					document.getElementById("light-circle-7").style.color="#616161" ;
+				    document.getElementById("btn_7").innerText="Off";
+				}
+			}
+			
+			function send_data_7()
+			{
+				var led_estado_7= '{"Input7" :'+estado_button_7+'}';
+				connection.send(led_estado_7);
+			}
+
+
+
+			function button_on()
+			{
+				if(!clicked){
+					clicked=true;
+					estado_button = 1;
+					console.log("Led is ON"); 
+					send_data();
+					statusLed(estado_button);
+					document.getElementById("btn").innerText="On";
+				}else{
+					estado_button = 0;
+					clicked=false;
+					console.log("Led is off");
+					send_data();
+					statusLed(estado_button);
+				    document.getElementById("btn").innerText="Off";
+				}
+			}
+			
+			
+			function send_data()
+			{
+				var led_estado= '{"Led" :'+estado_button+'}';
+				connection.send(led_estado);
+			}
+			
+			function statusLed(estado_button) 
+			{
+				if (estado_button == 1)
+				{
+					document.getElementById("light-circle").style.color="#66bb6a" ; 
+				} else 
+				{
+					document.getElementById("light-circle").style.color="#616161" ;
+				}
+			}
+
+
+
+	</script>
+
+</head>
+<body>
+
+
+<header>
+
+
+
+  <nav id="navcolor"> 
+   <div class="nav-wrapper">
+		<a class="brand-logo center"><span style="color:#616161">Estados</span></a>
+		
+		<ul class="right hide-on-med-and-down">
+			<li><a href="/setup"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
+			<li><a href="#!"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
+		</ul>
+	</div>
+  </nav>
+
+  <ul id="slide-out" class="sidenav sidenav-fixed">
+    <li>
+	<div class="center">
+	<div class="user-view" class="center">
+		<a href="/dashboard">
+        <img class="responsive-img" src="logoOgooue" width="150">
+		</a>	
+	</div>
+    </div>
+	</li>
+    <li><div class="divider"></div></li>
+    <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
+	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="/statusTest"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+  </ul>
+  <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    
+	     
+</header>
+
+<main>
+
+
+
+<div class="container">
+	
+	<div class="row">
+		<div class="col s12">
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">Entradas </span>
+					<table class="striped" style="color:black">
+						<thead >
+						  <tr >
+							  <th style="color:black">Nº</th>
+							  <th style="color:black">Designação</th>
+							  <th style="text-align: center">Estado</th>
+							   <th style="text-align: center">Função</th>
+						  </tr>
+						</thead>
+
+						<tbody>
+						  <tr>
+							<td>6</td>
+							<td>Pressostato UTA 1</td>
+							<td style="text-align: center"><span class="material-icons" style="color:#616161" id="light-circle-6">circle
+								</span>
+							</td>
+							<td style="text-align: center">	
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox" id="btn_6"  onclick= "button_on_6()">
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div>
+							</td>
+						  </tr>
+						  
+						  <tr>
+							<td>7</td>
+							<td>Avaria UTA 1</td>
+							<td style="text-align: center"><span class="material-icons" style="color:#616161" id="light-circle-7">circle
+								</span>
+							</td>
+							<td style="text-align: center">	
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox" id="btn_7"  onclick= "button_on_7()">
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div>
+							</td>
+						  </tr>
+						  
+						  <tr>
+							<td>Ventilador 1</td>
+							<td style="text-align: center"><span class="material-icons" style="color:#616161" id="light-circle">circle
+								</span>
+							</td>
+							<td style="text-align: center">	
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox" id="btn"  onclick= "button_on()" value="1">
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div>
+							</td>
+						  </tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			
+		</div>
+		
+
+
+		<div class="col s12">
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">Saidas </span>
+					<table class="striped" style="color:black">
+						<thead >
+						  <tr >
+							  <th style="color:black">Designação</th>
+							  <th style="text-align: center">Estado</th>
+							   <th style="text-align: center">Função</th>
+						  </tr>
+						</thead>
+
+						<tbody>
+						  <tr>
+							<td>Ventilador 1</td>
+							<td style="text-align: center"><span class="material-icons" style="color:#616161" id="light-circle">circle
+								</span>
+							</td>
+							<td style="text-align: center">	
+								<div class="switch">
+									<label>
+									  Off
+									  <input type="checkbox">
+									  <span class="lever"></span>
+									  On
+									</label>
+								</div>
+							</td>
+						  </tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			
+		</div>
+	
+
+
+  </div>
+</div>
+
+
+
+
+</main>
+
+
+
+</body>
+</html>
