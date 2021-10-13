@@ -68,11 +68,40 @@ PubSubClient client(espClient);
 bool wifi_tipo = false;
 bool errorLogin = false;
 
-//INPUT
-#define BUILTIN_LED_6 6
+//OUTPUT
+#define BUILTIN_LED_6 18
 #define BUILTIN_LED_7 7
+#define BUILTIN_LED_8 8
 #define BUILTIN_LED 14
 
+//INPUT
+/*#define PUSH_BUTTON_10 10
+#define PUSH_BUTTON_11 11
+#define PUSH_BUTTON_12 12
+#define PUSH_BUTTON_13 13
+#define PUSH_BUTTON_14 14
+#define PUSH_BUTTON_15 15
+#define PUSH_BUTTON_16 16
+#define PUSH_BUTTON_17 17
+#define PUSH_BUTTON_18 18
+#define PUSH_BUTTON_19 19
+#define PUSH_BUTTON_33 33
+#define PUSH_BUTTON_34 34*/
+//#define BUILTIN_LED 14
+/*
+int SENSOR_IN_10;
+int SENSOR_IN_11;
+int SENSOR_IN_12;
+int SENSOR_IN_13;
+int SENSOR_IN_14;
+int SENSOR_IN_15;
+int SENSOR_IN_16;
+int SENSOR_IN_17;
+int SENSOR_IN_18;
+int SENSOR_IN_19;
+int SENSOR_IN_33;
+int SENSOR_IN_34;
+*/
 //Dimensionamento do JSON
 const size_t JSON_SIZE =  JSON_OBJECT_SIZE(19) + 613;
 
@@ -101,6 +130,7 @@ DNSServer dnsServer;
 int estadoLed;
 int estadoLed6;
 int estadoLed7;
+int estadoLed8;
 
 String admin;
 String password_login;
@@ -116,7 +146,7 @@ char getCharGateway[16];
 char getCharDnsserver[16];
 
 
-
+ String JSON_Data;
 
 AsyncWebServer server(porta_webserver);
 WebSocketsServer websockets(porta_websocket);
@@ -348,21 +378,21 @@ void  configReset()
 {
   //configuração de Defeito
   strlcpy(id, "Ogooué Device", sizeof(id)); 
-  strlcpy(ssid_wifi, "NOS-7BDF", sizeof(ssid_wifi)); 
-  strlcpy(pw, "M1QWZUNZ", sizeof(pw)); 
+  strlcpy(ssid_wifi, "HUAWEI_B535_57A7", sizeof(ssid_wifi)); 
+  strlcpy(pw, "419YJ3NYLM0", sizeof(pw)); 
   strlcpy(http_username, "Ogooue", sizeof(http_username)); 
   strlcpy(http_password, "admin", sizeof(http_password));
-  strlcpy(ipEst, "192.168.1.135", sizeof(ipEst));
+  strlcpy(ipEst, "192.168.8.135", sizeof(ipEst));
   strlcpy(subnet, "250.250.250.0", sizeof(subnet));
-  strlcpy(gateway, "192.168.1.1", sizeof(gateway));
-  strlcpy(dnsserver, "192.168.1.1", sizeof(dnsserver));
+  strlcpy(gateway, "192.168.8.1", sizeof(gateway));
+  strlcpy(dnsserver, "192.168.8.1", sizeof(dnsserver));
   strlcpy(portMqtt, "1883", sizeof(portMqtt));
   strlcpy(ipMqtt, "192.168.1.129", sizeof(ipMqtt));
   strlcpy(userMqtt, "admin", sizeof(userMqtt)); 
   strlcpy(pwMqtt, "admin", sizeof(pwMqtt));
   ipEstatico = true;
   ipDinamico = false;
-  configMqtt = true;
+  configMqtt = false;
   configSoftAp = false; 
   configWifi = true;
   configWifiFalha = false;
@@ -402,7 +432,7 @@ boolean configRead()
     strlcpy(pwMqtt, jsonConfig["pwMqtt"]      | "", sizeof(pwMqtt));
     ipEstatico = jsonConfig["ipEstatico"]     | true;
     ipDinamico = jsonConfig["ipDinamico"]     | false;
-    configMqtt = jsonConfig["configMqtt"]     | true;
+    configMqtt = jsonConfig["configMqtt"]     | false;
     configSoftAp = jsonConfig["configSoftAp"]     | false;
     configWifi = jsonConfig["configWifi"]     | true;
     configWifiFalha = jsonConfig["configWifiFalha"]     | false;
@@ -553,7 +583,7 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             String mensagem = String((char*)( payload));
             Serial << mensagem << endl;
           
-            DynamicJsonDocument doc(200); // documento (capacidad)
+            DynamicJsonDocument doc(2048); // documento (capacidad)
             DeserializationError error = deserializeJson(doc, mensagem);
             if (error) {
                 Serial << "deserializeJson() failed: " << error.c_str() << endl;
@@ -562,9 +592,15 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             
              estadoLed6 = doc["Input6"];// Estado 0 ou 1
              statusLed6(estadoLed6);
-
+             Serial <<"estadoLed6: " <<estadoLed6 <<endl;
+             
              estadoLed7 = doc["Input7"];// Estado 0 ou 1
              statusLed7(estadoLed7);
+             Serial <<"estadoLed7: " <<estadoLed7 <<endl;
+             
+             estadoLed8 = doc["Input8"];// Estado 0 ou 1
+             statusLed8(estadoLed8);
+             Serial <<"estadoLed8: " <<estadoLed8 <<endl;
              
              estadoLed = doc["Led"];
              statusLed(estadoLed);
@@ -577,9 +613,24 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
 
 void setup()
 {
+  
+   /* pinMode(PUSH_BUTTON_10, INPUT); 
+    pinMode(PUSH_BUTTON_11, INPUT); 
+    pinMode(PUSH_BUTTON_12, INPUT); 
+    pinMode(PUSH_BUTTON_13, INPUT); 
+    pinMode(PUSH_BUTTON_14, INPUT); 
+    pinMode(PUSH_BUTTON_15, INPUT); 
+    pinMode(PUSH_BUTTON_16, INPUT); 
+    pinMode(PUSH_BUTTON_17, INPUT);
+    pinMode(PUSH_BUTTON_18, INPUT); 
+    pinMode(PUSH_BUTTON_19, INPUT); 
+    pinMode(PUSH_BUTTON_33, INPUT); 
+    pinMode(PUSH_BUTTON_34, INPUT);
+*/
     pinMode(BUILTIN_LED, OUTPUT);     // Initialize the BUILTIN_LED pin as an output
     pinMode(BUILTIN_LED_6, OUTPUT);
     pinMode(BUILTIN_LED_7, OUTPUT);
+    pinMode(BUILTIN_LED_8, OUTPUT);
     pixels.begin();
     //adequirirRede();
     Serial.begin(115200); 
@@ -1020,6 +1071,19 @@ void setup()
               s.replace(F("#http_username#")       , http_username);
               s.replace(F("#porta_websocket#")       , String(porta_websocket));
 
+              s.replace(F("#estadoLed6#") , estadoLed6 ? "checked" : "");
+              s.replace(F("#estadoButton6#") , estadoLed6 ? "true" : "false");
+              s.replace(F("#Led6#") , estadoLed6 ? "color:#66bb6a" : "color:#616161");
+              
+              s.replace(F("#estadoLed7#") , estadoLed7 ? "checked" : "");
+              s.replace(F("#estadoButton7#") , estadoLed7 ? "true" : "false");
+              s.replace(F("#Led7#") , estadoLed7 ? "color:#66bb6a" : "color:#616161");
+              
+              s.replace(F("#estadoLed8#") , estadoLed8 ? "checked" : "");
+              s.replace(F("#estadoButton8#") , estadoLed8 ? "true" : "false");
+              s.replace(F("#Led8#") , estadoLed8 ? "color:#66bb6a" : "color:#616161");
+
+               
                         
               //Enviar os dados
               request->send(200, F("text/html"), s);
@@ -1039,7 +1103,7 @@ void setup()
     websockets.begin();
     websockets.onEvent(webSocketEvent);
 
-   //timer.attach(0.5,enviarDados);
+   timer.attach(0.5,enviarDados);
 }
 
 
@@ -1111,7 +1175,29 @@ void enviarDados()
     return;
     }
     */
-  String JSON_Data = "{\"Input6\":";
+    /*SENSOR_IN_10 = digitalRead(PUSH_BUTTON_10);
+    SENSOR_IN_11 = digitalRead(PUSH_BUTTON_11);
+    SENSOR_IN_12 = digitalRead(PUSH_BUTTON_12);
+    SENSOR_IN_13 = digitalRead(PUSH_BUTTON_13);
+    SENSOR_IN_14 = digitalRead(PUSH_BUTTON_14);
+    SENSOR_IN_15 = digitalRead(PUSH_BUTTON_15);
+    SENSOR_IN_16 = digitalRead(PUSH_BUTTON_16);
+    SENSOR_IN_17 = digitalRead(PUSH_BUTTON_17);
+    SENSOR_IN_18 = digitalRead(PUSH_BUTTON_18);
+    SENSOR_IN_19 = digitalRead(PUSH_BUTTON_19);
+    SENSOR_IN_33 = digitalRead(PUSH_BUTTON_33);
+    SENSOR_IN_34 = digitalRead(PUSH_BUTTON_34);
+
+      if ( SENSOR_IN_18 == LOW ){
+      digitalWrite(BUILTIN_LED_8, LOW); 
+      Serial <<SENSOR_IN_18<<endl;
+      }
+      else{
+      digitalWrite(BUILTIN_LED_8, HIGH); 
+      Serial <<SENSOR_IN_18<<endl;
+      }
+  */
+   String JSON_Data = "{\"Input6\":";
           JSON_Data += estadoLed6;
           JSON_Data += "{\"Input7\":";
           JSON_Data += estadoLed7;
@@ -1121,8 +1207,9 @@ void enviarDados()
           
    Serial.println(JSON_Data);
    websockets.broadcastTXT(JSON_Data);  // envia dados para todos os clientes ligados
-}
+          
 
+}
 
 
 
@@ -1131,12 +1218,17 @@ void statusLed(int estadoLed)
   digitalWrite(BUILTIN_LED,estadoLed);
 }
 
-void statusLed6(int estadoLed)
+void statusLed6(int estadoLed6)
 {
-  digitalWrite(BUILTIN_LED_6,estadoLed);
+  digitalWrite(BUILTIN_LED_6,estadoLed6);
 }
 
 void statusLed7(int estadoLed)
 {
-  digitalWrite(BUILTIN_LED_7,estadoLed);
+  digitalWrite(BUILTIN_LED_7,estadoLed7);
+}
+
+void statusLed8(int estadoLed8)
+{
+  digitalWrite(BUILTIN_LED_8,estadoLed8);
 }
