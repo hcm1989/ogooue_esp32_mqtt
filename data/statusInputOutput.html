@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script type="text/javascript" src="materialize.js"></script>
+	<title>Ogooué Estados</title>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	
+	<style>
+		header, main, footer {
+		padding-left: 300px;
+		}
+
+		@media only screen and (max-width : 992px) {
+			header, main, footer {
+			padding-left: 0;
+			}	
+		}
+		
+		#navcolor{
+		background:#fff;
+		}
+		
+		#tdcenter{
+		text-align: center;
+		}
+		#tdcenterwidth{
+		width:15%; 
+		text-align: center;
+		}
+		
+		#tdcentercolor{
+		text-align: center;
+		color:black;
+		}
+		
+	</style>
+	
+	
+	<script>
+	
+	document.addEventListener('DOMContentLoaded', function() {
+	
+	var elems = document.querySelectorAll('.sidenav');
+	M.Sidenav.init(elems);
+		
+    var elems = document.querySelectorAll('.collapsible.popout');
+    var instances = M.Collapsible.init(elems);
+	});
+	
+	var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
+	
+	var clicked_33 = #estadoButton33#;
+	var estado_button_33 = #estadoButtonBinario33#;
+		
+	var clicked_34 = #estadoButton34#;
+	var estado_button_34 = #estadoButtonBinario34#;
+		
+	var clicked_35 = #estadoButton35#;
+	var estado_button_35 = #estadoButtonBinario35#;
+		
+	var clicked_36 = #estadoButton36#;
+	var estado_button_36 = #estadoButtonBinario36#;
+		
+	var clicked_39 = #estadoButton39#;
+	var estado_button_39 = #estadoButtonBinario39#;
+	
+	</script>
+	
+	<script type="text/javascript"src="statusInput.js"></script>
+	<script type="text/javascript"src="statusOutput.js"></script>
+	
+</head>
+<body>
+
+
+<header>
+
+
+
+  <nav id="navcolor"> 
+   <div class="nav-wrapper">
+		<a class="brand-logo center"><span style="color:#616161;">Estados</span></a>
+		
+		<ul class="right hide-on-med-and-down">
+			<li><a href="/setup"><i class="material-icons left" style="color:#616161;">person</i><span style="color:#616161;">#http_username#</span></a></li>
+			<li><a href="#!"><i class="material-icons left" style="color:#616161;">exit_to_app</i><span style="color:#616161;">Sair</span></a></li>
+		</ul>
+	</div>
+  </nav>
+  
+  <ul id="slide-out" class="sidenav sidenav-fixed">
+    <li>
+	<div class="center">
+	<div class="user-view" class="center">
+		<a href="/dashboard">
+        <img class="responsive-img" src="logoOgooue" width="150">
+		</a>	
+	</div>
+    </div>
+	</li>
+    <li><div class="divider"></div></li>
+    <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
+	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="/statusTest"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+  </ul>
+  <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    
+	     
+</header>
+
+<main>
+
+
+
+<div class="container">
+	
+	<ul class="collapsible popout">
+    <li>
+      <div class="collapsible-header"><i class="material-icons">done_outline</i>Entradas Digitais</div>
+      <div class="collapsible-body">
+		<table class="striped" style="color:black;">
+        <thead>
+          <tr>
+              <th>Nº</th>
+              <th>Descrição</th>
+              <th style="width:25%;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6</td>
+            <td>Pressostato UTA 1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-6">circle</span>  <span id="output-6"></span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Avaria UTA</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-7">circle</span>  <span id="output-7"></span></td>
+          </tr>
+		  <tr>
+            <td>8</td>
+            <td>Avaria VE 1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-8">circle</span>  <span id="output-8"></span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Janela Sala</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-9">circle</span>  <span id="output-9"></span></td>
+          </tr>
+		  <tr>
+            <td>10</td>
+            <td>Avaria VED Piso -1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-10">circle</span>  <span id="output-10"></span></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>CO 50PPM Piso -1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-11">circle</span>  <span id="output-11"></span></td>
+          </tr>
+		  <tr>
+            <td>12</td>
+            <td>CO 100PPM Piso -1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-12">circle</span>  <span id="output-12"></span></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>Porta Sala</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-13">circle</span>  <span id="output-13"></span></td>
+          </tr>
+		  <tr>
+            <td>14</td>
+            <td>CDI Piso -1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-14">circle</span>  <span id="output-14"></span></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>Sinalização Fase L1</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-15">circle</span>  <span id="output-15"></span></td>
+          </tr>
+		  <tr>
+            <td>16</td>
+            <td>Sinalização Fase L2</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-16">circle</span>  <span id="output-16"></span></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>Sinalização Fase L3</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-17">circle</span>  <span id="output-17"></span></td>
+          </tr>
+		  <tr>
+            <td>19</td>
+            <td>Tensão de Comando 24V</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-19">circle</span>  <span id="output-19"></span></td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>Alim. UPS e Comando</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-20">circle</span>  <span id="output-20"></span></td>
+          </tr>
+		  <tr>
+            <td>37</td>
+            <td>Porta Quadro Eletrico</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-37">circle</span>  <span id="output-37"></span></td>
+          </tr>
+          <tr>
+            <td>38</td>
+            <td>Manual</td>
+            <td><span class="material-icons" style="color:#616161;" id="light-circle-38">circle</span>  <span id="output-38"></span></td>
+          </tr>
+        </tbody>
+      </table>
+	  </div>
+    </li>
+    <li>
+      <div class="collapsible-header"><i class="material-icons">lightbulb</i>Saidas Digitais</div>
+      <div class="collapsible-body">
+			<div class="card-content white-text">
+			<span class="card-title" style="color:black">Saidas Digitais</span>
+				<table class="striped" style="color:black;">
+				<thead>
+					<tr >
+						<th>Nº</th>
+						<th>Designação</th>
+						<th style="width:25%">Estado</th>
+						<th>Função</th>
+					</tr>
+				</thead>
+				<tbody>
+						<tr>
+							<td>33</td>
+							<td>VE 1</td>
+							<td><span class="material-icons" style="#Led33#;" id="light-circle-33">circle
+								</span> <span id="output-33"></span>
+							</td>
+							<td>	
+								<div class="switch">
+									<label>
+										Off
+										<input type="checkbox" id="btn_33"  onclick= "button_on_33()"#estadoLed33#>
+										<span class="lever"></span>
+										On
+									</label>
+								</div>
+							</td>
+						</tr> 
+						<tr>
+							<td>34</td>
+							<td>VED Piso -1 - 1ª Velocidade</td>
+							<td><span class="material-icons" style="#Led34#;" id="light-circle-34">circle
+								</span> <span id="output-34"></span>
+							</td>
+							<td>	
+								<div class="switch">
+									<label>
+										Off
+										<input type="checkbox" id="btn_34"  onclick= "button_on_34()"#estadoLed34#>
+										<span class="lever"></span>
+										On
+									</label>
+								</div>
+							</td>
+						</tr>		
+						<tr>
+							<td>35</td>
+							<td>VED Piso -1 - 2ª Velocidade</td>
+							<td><span class="material-icons" style="#Led35#;" id="light-circle-35">circle
+								</span> <span id="output-35"></span>
+							</td>
+							<td>	
+								<div class="switch">
+									<label>
+										Off
+										<input type="checkbox" id="btn_35"  onclick= "button_on_35()"#estadoLed35#>
+										<span class="lever"></span>
+										On
+									</label>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td>36</td>
+							<td>Ventilador Quadro</td>
+							<td><span class="material-icons" style="#Led36#;" id="light-circle-36">circle
+								</span> <span id="output-36"></span>
+							</td>
+							<td>	
+								<div class="switch">
+									<label>
+										Off
+										<input type="checkbox" id="btn_36"  onclick= "button_on_36()"#estadoLed36#>
+										<span class="lever"></span>
+										On
+									</label>
+								</div>
+							</td>
+						</tr>		
+						<tr>
+							<td>39</td>
+							<td>UTA 1</td>
+							<td><span class="material-icons" style="#Led39#;" id="light-circle-39">circle
+								</span> <span id="output-39"></span>
+							</td>
+							<td>	
+								<div class="switch">
+									<label>
+										Off
+										<input type="checkbox" id="btn_39"  onclick= "button_on_39()"#estadoLed39#>
+										<span class="lever"></span>
+										On
+									</label>
+								</div>
+							</td>
+						</tr>							
+					</tbody>
+			</table>
+				</div>
+	  
+	  </div>
+    </li>
+    <li>
+      <div class="collapsible-header"><i class="material-icons">show_chart</i>Entradas Analogicas</div>
+      <div class="collapsible-body"><span>
+<table class="striped" style="color:black;">
+				<thead>
+					<tr >
+						<th>Nº</th>
+						<th>Designação</th>
+						<th>Temepratura</th>
+						<th>Humidade</th>
+						<th style="width:25%">Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+						<tr>
+							<td>5</td>
+							<td>Sala </td>
+							<td><meter value="2" min="0" max="100" id="temp_meter5"> </meter>
+								<span id="temp_value5" style="display: inline-block;"> 2 </span> 
+							</td>
+							<td>
+								<meter value="2" min="0" max="100" id="hum_meter5"> </meter>
+								<span id="hum_value5" style="display: inline-block;"> 2 </span>
+							</td>
+							<td><span class="material-icons" style="color:#616161;" id="light-circle-5">circle</span>  <span id="output-5"></span></td>
+						</tr> 
+						<tr>
+							<td>21</td>
+							<td>Quadro Eletrico </td>
+							<td><meter value="2" min="0" max="100" id="temp_meter21"> </meter>
+								<span id="temp_value21" style="display: inline-block;"> 2 </span> 
+							</td>
+							<td>
+								<meter value="2" min="0" max="100" id="hum_meter21"> </meter>
+								<span id="hum_value21" style="display: inline-block;"> 2 </span>
+							</td>
+							<td><span class="material-icons" style="color:#616161;" id="light-circle-21">circle</span>  <span id="output-21"></span></td>
+						</tr> 
+				</tbody>
+			</table>
+	  </span></div>
+    </li>
+  </ul>
+
+</div>
+</main>
+</body>
+</html>

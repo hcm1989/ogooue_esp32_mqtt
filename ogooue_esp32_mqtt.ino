@@ -8,7 +8,7 @@
 #include <ESPAsyncWebServer.h>
 #include <WebSocketsServer.h>
 #include <ArduinoJson.h>
-//#include <DHT.h> 
+#include <DHT.h> 
 #include <SPIFFS.h>
 #include <Ticker.h>
 #include <PubSubClient.h>
@@ -69,39 +69,68 @@ bool wifi_tipo = false;
 bool errorLogin = false;
 
 //OUTPUT
-#define BUILTIN_LED_6 18
-#define BUILTIN_LED_7 7
-#define BUILTIN_LED_8 8
-#define BUILTIN_LED 14
+#define BUILTOUT_LED_33 33
+#define BUILTOUT_LED_34 34
+#define BUILTOUT_LED_35 35
+#define BUILTOUT_LED_36 36
+#define BUILTOUT_LED_39 39
+
+int estadoLed33;
+int estadoLed34;
+int estadoLed35;
+int estadoLed36;
+int estadoLed39;
+
 
 //INPUT
-/*#define PUSH_BUTTON_10 10
-#define PUSH_BUTTON_11 11
-#define PUSH_BUTTON_12 12
-#define PUSH_BUTTON_13 13
-#define PUSH_BUTTON_14 14
-#define PUSH_BUTTON_15 15
-#define PUSH_BUTTON_16 16
-#define PUSH_BUTTON_17 17
-#define PUSH_BUTTON_18 18
-#define PUSH_BUTTON_19 19
-#define PUSH_BUTTON_33 33
-#define PUSH_BUTTON_34 34*/
-//#define BUILTIN_LED 14
-/*
-int SENSOR_IN_10;
-int SENSOR_IN_11;
-int SENSOR_IN_12;
-int SENSOR_IN_13;
-int SENSOR_IN_14;
-int SENSOR_IN_15;
-int SENSOR_IN_16;
-int SENSOR_IN_17;
-int SENSOR_IN_18;
-int SENSOR_IN_19;
-int SENSOR_IN_33;
-int SENSOR_IN_34;
-*/
+#define BUILTIN_6 6
+#define BUILTIN_7 7
+#define BUILTIN_8 8
+#define BUILTIN_9 9
+#define BUILTIN_10 10
+#define BUILTIN_11 11
+#define BUILTIN_12 12
+#define BUILTIN_13 13
+#define BUILTIN_14 14
+#define BUILTIN_15 15
+#define BUILTIN_16 16
+#define BUILTIN_17 17
+#define BUILTIN_19 19
+#define BUILTIN_20 20
+#define BUILTIN_37 37
+#define BUILTIN_38 38
+
+#define DHTPIN_5 5
+#define DHTPIN_21 21
+#define DHTTYPE    DHT11
+DHT dht_5(DHTPIN_5, DHTTYPE);
+DHT dht_21(DHTPIN_21, DHTTYPE);
+float h_5;
+float t_5;
+float h_21;
+float t_21;
+
+int ERRODHT_5;
+int ERRODHT_21;
+
+int SENSOR_INPUT_6;
+int SENSOR_INPUT_7;
+int SENSOR_INPUT_8;
+int SENSOR_INPUT_9;
+int SENSOR_INPUT_10;
+int SENSOR_INPUT_11;
+int SENSOR_INPUT_12;
+int SENSOR_INPUT_13;
+int SENSOR_INPUT_14;
+int SENSOR_INPUT_15;
+int SENSOR_INPUT_16;
+int SENSOR_INPUT_17;
+int SENSOR_INPUT_19;
+int SENSOR_INPUT_20;
+int SENSOR_INPUT_37;
+int SENSOR_INPUT_38;
+
+
 //Dimensionamento do JSON
 const size_t JSON_SIZE =  JSON_OBJECT_SIZE(19) + 613;
 
@@ -127,11 +156,6 @@ boolean configWifiFalha;
 
 DNSServer dnsServer;
 
-int estadoLed;
-int estadoLed6;
-int estadoLed7;
-int estadoLed8;
-
 String admin;
 String password_login;
 
@@ -145,12 +169,8 @@ char getCharSubnet[16];
 char getCharGateway[16];
 char getCharDnsserver[16];
 
-
- String JSON_Data;
-
 AsyncWebServer server(porta_webserver);
 WebSocketsServer websockets(porta_websocket);
-
 
 void setupWifi()
 {
@@ -378,14 +398,14 @@ void  configReset()
 {
   //configuração de Defeito
   strlcpy(id, "Ogooué Device", sizeof(id)); 
-  strlcpy(ssid_wifi, "HUAWEI_B535_57A7", sizeof(ssid_wifi)); 
-  strlcpy(pw, "419YJ3NYLM0", sizeof(pw)); 
+  strlcpy(ssid_wifi, "NOS-7BDF", sizeof(ssid_wifi)); 
+  strlcpy(pw, "M1QWZUNZ", sizeof(pw)); 
   strlcpy(http_username, "Ogooue", sizeof(http_username)); 
   strlcpy(http_password, "admin", sizeof(http_password));
-  strlcpy(ipEst, "192.168.8.135", sizeof(ipEst));
+  strlcpy(ipEst, "192.168.1.135", sizeof(ipEst));
   strlcpy(subnet, "250.250.250.0", sizeof(subnet));
-  strlcpy(gateway, "192.168.8.1", sizeof(gateway));
-  strlcpy(dnsserver, "192.168.8.1", sizeof(dnsserver));
+  strlcpy(gateway, "192.168.1.1", sizeof(gateway));
+  strlcpy(dnsserver, "192.168.1.1", sizeof(dnsserver));
   strlcpy(portMqtt, "1883", sizeof(portMqtt));
   strlcpy(ipMqtt, "192.168.1.129", sizeof(ipMqtt));
   strlcpy(userMqtt, "admin", sizeof(userMqtt)); 
@@ -506,16 +526,16 @@ void callback(char* topic, byte* payload, unsigned int length)
     // Switch on the LED if an 1 was received as first character
     if ((char)payload[0] == '0') 
     {
-      estadoLed=0;
-      statusLed(estadoLed);
+      //estadoLed=0;
+      //statusLed(estadoLed);
       //digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
       // but actually the LED is on; this is because
       // it is active low on the ESP-01)
     } 
     else {
       //digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
-      estadoLed=1;
-      statusLed(estadoLed);
+      //estadoLed=1;
+      //statusLed(estadoLed);
     }
 }
 
@@ -583,27 +603,29 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             String mensagem = String((char*)( payload));
             Serial << mensagem << endl;
           
-            DynamicJsonDocument doc(2048); // documento (capacidad)
+            DynamicJsonDocument doc(200); // documento (capacidad)
             DeserializationError error = deserializeJson(doc, mensagem);
             if (error) {
                 Serial << "deserializeJson() failed: " << error.c_str() << endl;
                 return;
               }
+
+            estadoLed33 = doc["Output33"];// Estado 0 ou 1
+            statusLed33(estadoLed33);
+
+            estadoLed34 = doc["Output34"];// Estado 0 ou 1
+            statusLed34(estadoLed34);
             
-             estadoLed6 = doc["Input6"];// Estado 0 ou 1
-             statusLed6(estadoLed6);
-             Serial <<"estadoLed6: " <<estadoLed6 <<endl;
-             
-             estadoLed7 = doc["Input7"];// Estado 0 ou 1
-             statusLed7(estadoLed7);
-             Serial <<"estadoLed7: " <<estadoLed7 <<endl;
-             
-             estadoLed8 = doc["Input8"];// Estado 0 ou 1
-             statusLed8(estadoLed8);
-             Serial <<"estadoLed8: " <<estadoLed8 <<endl;
-             
-             estadoLed = doc["Led"];
-             statusLed(estadoLed);
+            estadoLed35 = doc["Output35"];// Estado 0 ou 1
+            statusLed35(estadoLed35);
+
+            estadoLed36 = doc["Output36"];// Estado 0 ou 1
+            statusLed36(estadoLed36);
+
+            estadoLed39 = doc["Output39"];// Estado 0 ou 1
+            statusLed39(estadoLed39);
+
+
             //digitalWrite(BUILTIN_LED,estadoLed);
               
             }          
@@ -613,27 +635,33 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
 
 void setup()
 {
-  
-   /* pinMode(PUSH_BUTTON_10, INPUT); 
-    pinMode(PUSH_BUTTON_11, INPUT); 
-    pinMode(PUSH_BUTTON_12, INPUT); 
-    pinMode(PUSH_BUTTON_13, INPUT); 
-    pinMode(PUSH_BUTTON_14, INPUT); 
-    pinMode(PUSH_BUTTON_15, INPUT); 
-    pinMode(PUSH_BUTTON_16, INPUT); 
-    pinMode(PUSH_BUTTON_17, INPUT);
-    pinMode(PUSH_BUTTON_18, INPUT); 
-    pinMode(PUSH_BUTTON_19, INPUT); 
-    pinMode(PUSH_BUTTON_33, INPUT); 
-    pinMode(PUSH_BUTTON_34, INPUT);
-*/
-    pinMode(BUILTIN_LED, OUTPUT);     // Initialize the BUILTIN_LED pin as an output
-    pinMode(BUILTIN_LED_6, OUTPUT);
-    pinMode(BUILTIN_LED_7, OUTPUT);
-    pinMode(BUILTIN_LED_8, OUTPUT);
+    pinMode(BUILTIN_6, INPUT); 
+    pinMode(BUILTIN_7, INPUT);
+    pinMode(BUILTIN_8, INPUT); 
+    pinMode(BUILTIN_9, INPUT); 
+    pinMode(BUILTIN_11, INPUT); 
+    pinMode(BUILTIN_12, INPUT); 
+    pinMode(BUILTIN_13, INPUT); 
+    pinMode(BUILTIN_14, INPUT); 
+    pinMode(BUILTIN_15, INPUT); 
+    pinMode(BUILTIN_16, INPUT); 
+    pinMode(BUILTIN_17, INPUT); 
+    pinMode(BUILTIN_19, INPUT); 
+    pinMode(BUILTIN_20, INPUT); 
+    pinMode(BUILTIN_37, INPUT); 
+    pinMode(BUILTIN_38, INPUT); 
+
+    pinMode(BUILTOUT_LED_33, OUTPUT);
+    pinMode(BUILTOUT_LED_34, OUTPUT);
+    pinMode(BUILTOUT_LED_35, OUTPUT);
+    pinMode(BUILTOUT_LED_36, OUTPUT);
+    pinMode(BUILTOUT_LED_39, OUTPUT);
+
     pixels.begin();
     //adequirirRede();
     Serial.begin(115200); 
+    dht_5.begin();
+    dht_21.begin();
     Serial << "A Ligar Wifi..." << endl;
     //adequirirIp();
     
@@ -674,6 +702,16 @@ void setup()
     server.on("/materialize.js", HTTP_GET, [](AsyncWebServerRequest * request) 
     {
         request->send(SPIFFS, "/js/materialize.js", "text/javascript");
+    });
+
+        server.on("/statusInput.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+    {
+        request->send(SPIFFS, "/js/statusInput.js", "text/javascript");
+    });
+
+    server.on("/statusOutput.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+    {
+        request->send(SPIFFS, "/js/statusOutput.js", "text/javascript");
     });
   
     server.on("/materialize.min.css", HTTP_GET, [](AsyncWebServerRequest * request) 
@@ -1059,10 +1097,11 @@ void setup()
     });
 
 
-    server.on("/statusTest", HTTP_GET, [](AsyncWebServerRequest *request){
-        if(String(http_username) == admin && String(http_password) == password_login){
-
-        File file = SPIFFS.open("/statusTest.html", "r");
+    server.on("/statusInputOutput", HTTP_GET, [](AsyncWebServerRequest * request)
+    { 
+      if(String(http_username) == admin && String(http_password) == password_login){
+        
+        File file = SPIFFS.open("/statusInputOutput.html", "r");
             if (file) {
               file.setTimeout(100);
               String s = file.readString();
@@ -1071,30 +1110,40 @@ void setup()
               s.replace(F("#http_username#")       , http_username);
               s.replace(F("#porta_websocket#")       , String(porta_websocket));
 
-              s.replace(F("#estadoLed6#") , estadoLed6 ? "checked" : "");
-              s.replace(F("#estadoButton6#") , estadoLed6 ? "true" : "false");
-              s.replace(F("#Led6#") , estadoLed6 ? "color:#66bb6a" : "color:#616161");
-              
-              s.replace(F("#estadoLed7#") , estadoLed7 ? "checked" : "");
-              s.replace(F("#estadoButton7#") , estadoLed7 ? "true" : "false");
-              s.replace(F("#Led7#") , estadoLed7 ? "color:#66bb6a" : "color:#616161");
-              
-              s.replace(F("#estadoLed8#") , estadoLed8 ? "checked" : "");
-              s.replace(F("#estadoButton8#") , estadoLed8 ? "true" : "false");
-              s.replace(F("#Led8#") , estadoLed8 ? "color:#66bb6a" : "color:#616161");
+              s.replace(F("#estadoLed33#") , estadoLed33 ? "checked" : "");
+              s.replace(F("#estadoButton33#") , estadoLed33 ? "true" : "false");
+              s.replace(F("#estadoButtonBinario33#") , estadoLed33 ? "1" : "0");
+              s.replace(F("#Led33#") , estadoLed33 ? "color:#66bb6a" : "color:#616161");
 
-               
-                        
+              s.replace(F("#estadoLed34#") , estadoLed34 ? "checked" : "");
+              s.replace(F("#estadoButton34#") , estadoLed34 ? "true" : "false");
+              s.replace(F("#estadoButtonBinario34#") , estadoLed34 ? "1" : "0");
+              s.replace(F("#Led34#") , estadoLed34 ? "color:#66bb6a" : "color:#616161");
+
+              s.replace(F("#estadoLed35#") , estadoLed35 ? "checked" : "");
+              s.replace(F("#estadoButton35#") , estadoLed35 ? "true" : "false");
+              s.replace(F("#estadoButtonBinario35#") , estadoLed35 ? "1" : "0");
+              s.replace(F("#Led35#") , estadoLed35 ? "color:#66bb6a" : "color:#616161");
+
+              s.replace(F("#estadoLed36#") , estadoLed36 ? "checked" : "");
+              s.replace(F("#estadoButton36#") , estadoLed36 ? "true" : "false");
+              s.replace(F("#estadoButtonBinario36#") , estadoLed36 ? "1" : "0");
+              s.replace(F("#Led36#") , estadoLed36 ? "color:#66bb6a" : "color:#616161");
+
+              s.replace(F("#estadoLed39#") , estadoLed39 ? "checked" : "");
+              s.replace(F("#estadoButton39#") , estadoLed39 ? "true" : "false");
+              s.replace(F("#estadoButtonBinario39#") , estadoLed39 ? "1" : "0");
+              s.replace(F("#Led39#") , estadoLed39 ? "color:#66bb6a" : "color:#616161");
+                      
               //Enviar os dados
               request->send(200, F("text/html"), s);
             } 
             else {
               server.onNotFound(notFile);
-            }   
-        } 
-        else {
-            request->send(SPIFFS, "/errorLogin.html", "text/html");
-         }
+            }  
+      }else {
+           request->send(SPIFFS, "/errorLogin.html", "text/html");  
+      }
     });
         
     server.onNotFound(notFound);
@@ -1103,7 +1152,7 @@ void setup()
     websockets.begin();
     websockets.onEvent(webSocketEvent);
 
-   timer.attach(0.5,enviarDados);
+    timer.attach(0.5,enviarDados);
 }
 
 
@@ -1169,66 +1218,122 @@ void ledPixel(int led_funcao)
 
 void enviarDados() 
 {
+      SENSOR_INPUT_6 = digitalRead(BUILTIN_6);
+      SENSOR_INPUT_7 = digitalRead(BUILTIN_7);
+      SENSOR_INPUT_8 = digitalRead(BUILTIN_8);
+      SENSOR_INPUT_9 = digitalRead(BUILTIN_9);
+      SENSOR_INPUT_10 = digitalRead(BUILTIN_10);
+      SENSOR_INPUT_11 = digitalRead(BUILTIN_11);
+      SENSOR_INPUT_12 = digitalRead(BUILTIN_12);
+      SENSOR_INPUT_13 = digitalRead(BUILTIN_13);
+      SENSOR_INPUT_14 = digitalRead(BUILTIN_14);
+      SENSOR_INPUT_15 = digitalRead(BUILTIN_15);
+      SENSOR_INPUT_16 = digitalRead(BUILTIN_16);
+      SENSOR_INPUT_17 = digitalRead(BUILTIN_17);
+      SENSOR_INPUT_19 = digitalRead(BUILTIN_19);
+      SENSOR_INPUT_20 = digitalRead(BUILTIN_20);
+      SENSOR_INPUT_37 = digitalRead(BUILTIN_37);
+      SENSOR_INPUT_38 = digitalRead(BUILTIN_38);
 
- /* if (isnan(HTTP_USERNAME) || isnan(HTTP_PASSWORD) {
-    Serial << "Falha no envio dos dados"<<endl;
-    return;
-    }
-    */
-    /*SENSOR_IN_10 = digitalRead(PUSH_BUTTON_10);
-    SENSOR_IN_11 = digitalRead(PUSH_BUTTON_11);
-    SENSOR_IN_12 = digitalRead(PUSH_BUTTON_12);
-    SENSOR_IN_13 = digitalRead(PUSH_BUTTON_13);
-    SENSOR_IN_14 = digitalRead(PUSH_BUTTON_14);
-    SENSOR_IN_15 = digitalRead(PUSH_BUTTON_15);
-    SENSOR_IN_16 = digitalRead(PUSH_BUTTON_16);
-    SENSOR_IN_17 = digitalRead(PUSH_BUTTON_17);
-    SENSOR_IN_18 = digitalRead(PUSH_BUTTON_18);
-    SENSOR_IN_19 = digitalRead(PUSH_BUTTON_19);
-    SENSOR_IN_33 = digitalRead(PUSH_BUTTON_33);
-    SENSOR_IN_34 = digitalRead(PUSH_BUTTON_34);
+      h_5 = dht_5.readHumidity();
+      t_5 = dht_5.readTemperature();
+      h_21 = dht_21.readHumidity();
+      t_21 = dht_21.readTemperature();
 
-      if ( SENSOR_IN_18 == LOW ){
-      digitalWrite(BUILTIN_LED_8, LOW); 
-      Serial <<SENSOR_IN_18<<endl;
+      if (isnan(h_5) || isnan(t_5)) {
+      Serial<<"Erro no sensor DHT11_5!"<<endl;
+      ERRODHT_5 = 1;
+      h_5=0.0;
+      t_5=0.0;
+      //return;
+      }else {
+       ERRODHT_5 = 0; 
       }
-      else{
-      digitalWrite(BUILTIN_LED_8, HIGH); 
-      Serial <<SENSOR_IN_18<<endl;
+      
+      if (isnan(h_21) || isnan(t_21)) {
+      Serial<<"Erro no sensor DHT11_21!"<<endl;
+      ERRODHT_21 = 1;
+      h_21=0.0;
+      t_21=0.0;
+      //return;
+      }else {
+       ERRODHT_21 = 0; 
       }
-  */
-   String JSON_Data = "{\"Input6\":";
-          JSON_Data += estadoLed6;
-          JSON_Data += "{\"Input7\":";
-          JSON_Data += estadoLed7;
-          JSON_Data += "{\"Led\":";
-          JSON_Data += estadoLed;
-          JSON_Data += "}";
-          
+      
+      String JSON_Data = "{\"Input6\":";
+      JSON_Data += SENSOR_INPUT_6;
+      JSON_Data += ",\"Input7\":";
+      JSON_Data += SENSOR_INPUT_7;
+      JSON_Data += ",\"Input8\":";
+      JSON_Data += SENSOR_INPUT_8;
+      JSON_Data += ",\"Input9\":";
+      JSON_Data += SENSOR_INPUT_9;
+      JSON_Data += ",\"Input10\":";
+      JSON_Data += SENSOR_INPUT_10;
+      JSON_Data += ",\"Input11\":";
+      JSON_Data += SENSOR_INPUT_11;
+      JSON_Data += ",\"Input12\":";
+      JSON_Data += SENSOR_INPUT_12;
+      JSON_Data += ",\"Input13\":";
+      JSON_Data += SENSOR_INPUT_13;
+      JSON_Data += ",\"Input14\":";
+      JSON_Data += SENSOR_INPUT_14;
+      JSON_Data += ",\"Input15\":";
+      JSON_Data += SENSOR_INPUT_15;
+      JSON_Data += ",\"Input16\":";
+      JSON_Data += SENSOR_INPUT_16;
+      JSON_Data += ",\"Input17\":";
+      JSON_Data += SENSOR_INPUT_17;
+      JSON_Data += ",\"Input19\":";
+      JSON_Data += SENSOR_INPUT_19;
+      JSON_Data += ",\"Input20\":";
+      JSON_Data += SENSOR_INPUT_20;
+      JSON_Data += ",\"Input37\":";
+      JSON_Data += SENSOR_INPUT_37;
+      JSON_Data += ",\"Input38\":";
+      JSON_Data += SENSOR_INPUT_38;
+      JSON_Data += ",\"temp5\":";
+      JSON_Data += t_5;
+      JSON_Data += ",\"hum5\":";
+      JSON_Data += h_5;
+      JSON_Data += ",\"sensorErrorDHT5\":";
+      JSON_Data += ERRODHT_5;
+      JSON_Data += ",\"temp21\":";
+      JSON_Data += t_21;
+      JSON_Data += ",\"hum21\":";
+      JSON_Data += h_21;
+      JSON_Data += ",\"sensorErrorDHT21\":";
+      JSON_Data += ERRODHT_21;
+      JSON_Data += "}";
+ 
    Serial.println(JSON_Data);
    websockets.broadcastTXT(JSON_Data);  // envia dados para todos os clientes ligados
-          
+   //JSON_Data = String();     
 
 }
 
 
-
-void statusLed(int estadoLed)
+void statusLed33(int estadoLed)
 {
-  digitalWrite(BUILTIN_LED,estadoLed);
+  digitalWrite(BUILTOUT_LED_33,estadoLed);
 }
 
-void statusLed6(int estadoLed6)
+void statusLed34(int estadoLed)
 {
-  digitalWrite(BUILTIN_LED_6,estadoLed6);
+  digitalWrite(BUILTOUT_LED_34,estadoLed);
 }
 
-void statusLed7(int estadoLed)
+void statusLed35(int estadoLed)
 {
-  digitalWrite(BUILTIN_LED_7,estadoLed7);
+  digitalWrite(BUILTOUT_LED_35,estadoLed);
 }
 
-void statusLed8(int estadoLed8)
+void statusLed36(int estadoLed)
 {
-  digitalWrite(BUILTIN_LED_8,estadoLed8);
+  digitalWrite(BUILTOUT_LED_36,estadoLed);
+}
+
+void statusLed39(int estadoLed)
+{
+  digitalWrite(BUILTOUT_LED_39,estadoLed);
 }

@@ -32,9 +32,9 @@
 	
 	
 	<script>
-	var connection = new WebSocket('ws://'+location.hostname+':4001/');
+	/*var connection = new WebSocket('ws://'+location.hostname+':4001/');
 	var temperatura = 0;
-	var humedad = 0;
+	var humedad = 0;*/
 	
 		document.addEventListener('DOMContentLoaded', function() {
 
@@ -44,7 +44,7 @@
 		});
 		
 		
-		connection.onmessage = function(event){
+		/*connection.onmessage = function(event){
 
 			var dados = event.data;
 			var data = JSON.parse(dados);
@@ -57,7 +57,7 @@
 			console.log(temperatura);
 			console.log(humedad);
 		}
-		
+		*/
 		document.addEventListener('DOMContentLoaded', function() {
 			var elems = document.querySelectorAll('.modal');
 			var instances = M.Modal.init(elems);
@@ -131,7 +131,7 @@
     <li><div class="divider"></div></li>
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
-	<li><a class="waves-effect" href="/statusTest"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
