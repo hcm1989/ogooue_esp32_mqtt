@@ -53,6 +53,9 @@
 		
     var elems = document.querySelectorAll('.collapsible.popout');
     var instances = M.Collapsible.init(elems);
+	
+	var elems = document.querySelectorAll('.modal');
+	var instances = M.Modal.init(elems);
 	});
 	
 	var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
@@ -87,11 +90,11 @@
 
   <nav id="navcolor"> 
    <div class="nav-wrapper">
-		<a class="brand-logo center"><span style="color:#616161;">Estados</span></a>
+		<a class="brand-logo"><span style="color:#616161;">Estados</span></a>
 		
-		<ul class="right hide-on-med-and-down">
+		<ul class="right hide-off-med-and-down">
 			<li><a href="/setup"><i class="material-icons left" style="color:#616161;">person</i><span style="color:#616161;">#http_username#</span></a></li>
-			<li><a href="#!"><i class="material-icons left" style="color:#616161;">exit_to_app</i><span style="color:#616161;">Sair</span></a></li>
+			<li><a href="/logout"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
 		</ul>
 	</div>
   </nav>
@@ -109,8 +112,11 @@
     <li><div class="divider"></div></li>
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
-	<li><a class="waves-effect" href="/statusTest"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/ipRemoto"><i class="material-icons">policy</i>IP Externo</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal1"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal2"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
@@ -125,7 +131,7 @@
 	
 	<ul class="collapsible popout">
     <li>
-      <div class="collapsible-header"><i class="material-icons">done_outline</i>Entradas Digitais</div>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">done_outline</i>Entradas Digitais</div>
       <div class="collapsible-body">
 		<table class="striped" style="color:black;">
         <thead>
@@ -221,7 +227,7 @@
 	  </div>
     </li>
     <li>
-      <div class="collapsible-header"><i class="material-icons">lightbulb</i>Saidas Digitais</div>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">lightbulb</i>Saidas Digitais</div>
       <div class="collapsible-body">
 			<div class="card-content white-text">
 			<span class="card-title" style="color:black">Saidas Digitais</span>
@@ -239,7 +245,7 @@
 							<td>33</td>
 							<td>VE 1</td>
 							<td><span class="material-icons" style="#Led33#;" id="light-circle-33">circle
-								</span> <span id="output-33"></span>
+								</span> <span id="output-33">#screenLed33#</span>
 							</td>
 							<td>	
 								<div class="switch">
@@ -256,7 +262,7 @@
 							<td>34</td>
 							<td>VED Piso -1 - 1ª Velocidade</td>
 							<td><span class="material-icons" style="#Led34#;" id="light-circle-34">circle
-								</span> <span id="output-34"></span>
+								</span> <span id="output-34">#screenLed34#</span>
 							</td>
 							<td>	
 								<div class="switch">
@@ -273,7 +279,7 @@
 							<td>35</td>
 							<td>VED Piso -1 - 2ª Velocidade</td>
 							<td><span class="material-icons" style="#Led35#;" id="light-circle-35">circle
-								</span> <span id="output-35"></span>
+								</span> <span id="output-35">#screenLed35#</span>
 							</td>
 							<td>	
 								<div class="switch">
@@ -290,7 +296,7 @@
 							<td>36</td>
 							<td>Ventilador Quadro</td>
 							<td><span class="material-icons" style="#Led36#;" id="light-circle-36">circle
-								</span> <span id="output-36"></span>
+								</span> <span id="output-36">#screenLed36#</span>
 							</td>
 							<td>	
 								<div class="switch">
@@ -307,7 +313,7 @@
 							<td>39</td>
 							<td>UTA 1</td>
 							<td><span class="material-icons" style="#Led39#;" id="light-circle-39">circle
-								</span> <span id="output-39"></span>
+								</span> <span id="output-39">#screenLed39#</span>
 							</td>
 							<td>	
 								<div class="switch">
@@ -327,16 +333,16 @@
 	  </div>
     </li>
     <li>
-      <div class="collapsible-header"><i class="material-icons">show_chart</i>Entradas Analogicas</div>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">show_chart</i>Entradas Analogicas</div>
       <div class="collapsible-body"><span>
-<table class="striped" style="color:black;">
+		<table class="striped" style="color:black;">
 				<thead>
 					<tr >
 						<th>Nº</th>
 						<th>Designação</th>
 						<th>Temepratura</th>
 						<th>Humidade</th>
-						<th style="width:25%">Estado</th>
+						<th style="width:20%">Estado</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -344,11 +350,13 @@
 							<td>5</td>
 							<td>Sala </td>
 							<td><meter value="2" min="0" max="100" id="temp_meter5"> </meter>
-								<span id="temp_value5" style="display: inline-block;"> 2 </span> 
+								<span id="temp_value5" style="display: inline-block;"> 2ºC </span>
+								<span class="material-icons" style="color:#8bc34a">thermostat</span>								
 							</td>
 							<td>
 								<meter value="2" min="0" max="100" id="hum_meter5"> </meter>
-								<span id="hum_value5" style="display: inline-block;"> 2 </span>
+								<span id="hum_value5" style="display: inline-block;"> 2ºF </span>
+								<span class="material-icons" style="color:#8bc34a">water_drop</span>								
 							</td>
 							<td><span class="material-icons" style="color:#616161;" id="light-circle-5">circle</span>  <span id="output-5"></span></td>
 						</tr> 
@@ -356,11 +364,13 @@
 							<td>21</td>
 							<td>Quadro Eletrico </td>
 							<td><meter value="2" min="0" max="100" id="temp_meter21"> </meter>
-								<span id="temp_value21" style="display: inline-block;"> 2 </span> 
+								<span id="temp_value21" style="display: inline-block;"> 2ºC </span>
+								<span class="material-icons" style="color:#8bc34a">thermostat</span>								
 							</td>
 							<td>
 								<meter value="2" min="0" max="100" id="hum_meter21"> </meter>
-								<span id="hum_value21" style="display: inline-block;"> 2 </span>
+								<span id="hum_value21" style="display: inline-block;"> 2ºF </span>
+								<span class="material-icons" style="color:#8bc34a">water_drop</span>
 							</td>
 							<td><span class="material-icons" style="color:#616161;" id="light-circle-21">circle</span>  <span id="output-21"></span></td>
 						</tr> 
@@ -371,6 +381,30 @@
   </ul>
 
 </div>
+
+<!-- Modal Structure -->
+	  <div id="modal1" class="modal">
+		<div class="modal-content">
+		  <h5>Reconfigurar</h5>
+		  <p>Deseja carregar as definições de fabrico?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
+		</div>
+	  </div>
+	  
+	  <div id="modal2" class="modal">
+		<div class="modal-content">
+		  <h5>Reiniciar</h5>
+		  <p>Deseja reiniciar?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/rebootSetup">Sim</a>
+		</div>
+	  </div>
+
 </main>
 </body>
 </html>

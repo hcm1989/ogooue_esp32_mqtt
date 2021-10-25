@@ -37,7 +37,24 @@ void adequirirRede(void)
 
 
 void adequirirIp(void) 
-{ 
+    switch (TIPO_DE_REDE)
+    {
+        case (REDE_CASA):
+        {  
+           ssid = "NOS-7BDF";  
+           password = "M1QWZUNZ";  
+           
+        break;
+        }
+        case (REDE_MGERT): 
+        {  
+           ssid = "HUAWEI_B535_57A7";  
+           password = "419YJ3NYLM0"; 
+           
+        break;
+        }
+    }
+}
 //Configuração do ESP32 como dp ponto de acesso e estação
   //WiFi.mode(WIFI_AP_STA); 
   
@@ -69,17 +86,17 @@ void adequirirIp(void)
             break;
         } 
         case (IP_ESTATICO_MGERT ): 
-        {  
+        { /* 
             IPAddress ip (10, 10, 0, 116);
             IPAddress subnet (255, 255, 255, 0);
-            IPAddress gateway(10, 10, 0, 254);
+            IPAddress gateway(10, 10, 01, 254);
             IPAddress DNServer (10, 10, 0, 254);
             WiFi.config(ip, DNServer, gateway, subnet);
             Serial << "Rede: " << ssid << endl;
             Serial << "Endereco IP Estatico: " << IP << " Porta: "<< porta_webserver << endl;
             ledPixel(2);
             break;
-        } 
+        } */
        case (IP_DHCP): 
        {
             wifi_config = true;

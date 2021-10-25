@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+     <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+	<title>Ogooué Reinicar</title>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	
+	<style>
+
+
+		@media only screen and (max-width : 992px) {
+			header, main, footer {
+			padding-left: 0;
+			}	
+		}
+		
+		#navcolor{
+		background:#fff;
+		}
+		
+	</style>
+	
+	
+	<script>
+		var t = 15;
+
+		function decT() {
+		  t--;
+		  document.getElementById("time").innerHTML = t;
+		  if (t == 0) {
+			window.location = "/login";
+		  } else {
+			window.setTimeout("decT()", 1000);
+		  }
+		}
+					
+	</script>
+
+</head>
+<body onLoad="decT()">
+
+
+<header>
+  <nav id="navcolor"> 
+   <div class="nav-wrapper">
+		<a class="brand-logo center"><span style="color:#616161">Reinicar</span></a>
+	</div>
+  </nav>	     
+</header>
+
+<main>
+
+<div class="container">
+	<div class="row">
+		<div class="center"  style="margin:200px">
+
+		</div>
+		<h5 class="center">A carregar as configurações <span id="time">20</span> segundos ...</h5>
+			<div class="col s12 m4 l2">
+				<p></p>
+			</div>
+			<div class="col s12 m4 l8" >
+			
+			  <div class="card grey lighten-3" style="border-radius:10px">
+			  
+				<div class="card-content white-text">
+				  <div class="progress">
+					  <div class="indeterminate"></div>
+				  </div>
+				</div>
+
+			  </div>
+			</div> 
+			
+			<div class="col s12 m4 l2"><p></p></div>
+	</div>
+
+  <div class="center"  style="margin:200px">
+  </div>
+
+
+</div>
+</main>
+
+
+
+</body>
+</html>

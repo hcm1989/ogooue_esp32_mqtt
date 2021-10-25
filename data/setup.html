@@ -32,10 +32,7 @@
 	
 	
 	<script>
-	/*var connection = new WebSocket('ws://'+location.hostname+':4001/');
-	var temperatura = 0;
-	var humedad = 0;*/
-	
+
 		document.addEventListener('DOMContentLoaded', function() {
 
 		var elems = document.querySelectorAll('.sidenav');
@@ -43,21 +40,7 @@
 		
 		});
 		
-		
-		/*connection.onmessage = function(event){
 
-			var dados = event.data;
-			var data = JSON.parse(dados);
-			temperatura = data.Admin;
-			humedad = data.Pass;
-			document.getElementById("temp_meter").value = temperatura;
-			document.getElementById("temp_value").innerHTML = temperatura;
-			document.getElementById("hum_meter").value = humedad;
-			document.getElementById("hum_value").innerHTML = humedad;
-			console.log(temperatura);
-			console.log(humedad);
-		}
-		*/
 		document.addEventListener('DOMContentLoaded', function() {
 			var elems = document.querySelectorAll('.modal');
 			var instances = M.Modal.init(elems);
@@ -109,11 +92,11 @@
 
   <nav id="navcolor"> 
    <div class="nav-wrapper">
-		<a class="brand-logo center"><span style="color:#616161">Definições</span></a>
+		<a class="brand-logo"><span style="color:#616161">Definições</span></a>
 		
-		<ul class="right hide-on-med-and-down">
+		<ul class="right hide-off-med-and-down">
 			<li><a href="/setup"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
-			<li><a href="#!"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
+			<li><a href="/logout"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
 		</ul>
 	</div>
   </nav>
@@ -132,7 +115,10 @@
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
 	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/ipRemoto"><i class="material-icons">policy</i>IP Externo</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal3"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal4"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
@@ -149,7 +135,7 @@
 		<div class="col s12">
 			<div class="card grey lighten-3" style="border-radius:10px">
 				<div class="card-content white-text">
-					<span class="card-title" style="color:black">Conta</span>
+					<span class="card-title" style="color:black"><span class="material-icons" style="color:#8bc34a">person</span> Conta</span>
 						<div class="row">
 						<form  action="/userConfig" method="post" id="admin_form" >
 							<div class="input-field col s6">
@@ -172,7 +158,7 @@
 
 			<div class="card grey lighten-3" style="border-radius:10px">
 				<div class="card-content white-text">
-					<span class="card-title" style="color:black">Rede Wifi</span>
+					<span class="card-title" style="color:black"><span class="material-icons " style="color:#8bc34a">wifi</span> Rede Wifi</span>
 						<div class="row">
 						<form  action="/networkConfig" method="post" id="network_wifi_form">
 							<div class="input-field col s6">
@@ -180,7 +166,7 @@
 								<label for="ssid">SSID</label>
 							</div>
 							<div class="input-field col s6">
-								<input id="password" type="password"  type="password" name="password_wifi_config">
+								<input id="password_ssid" type="password"  type="password" name="password_wifi_config">
 								<label for="password">Palavra-passe</label>
 							</div>
 							
@@ -251,7 +237,7 @@
 
 			<div class="card grey lighten-3" style="border-radius:10px">
 				<div class="card-content white-text">
-					<span class="card-title" style="color:black">Comunicação MQTT</span>
+					<span class="card-title" style="color:black"><span class="material-icons" style="color:#8bc34a">settings_ethernet</span> Comunicação MQTT</span>
 						<div class="row">
 						<form  action="/connectionConfig" method="post" id="connection_form" >
 							<div class="input-field col s6">
@@ -338,7 +324,50 @@
   </div>
 </div>
 
+<!-- Modal Structure -->
+	  <div id="modal1" class="modal">
+		<div class="modal-content">
+		  <h5>Reconfigurar</h5>
+		  <p>Deseja carregar as definições de fabrico?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
+		</div>
+	  </div>
+	  
+	  <div id="modal2" class="modal">
+		<div class="modal-content">
+		  <h5>Reiniciar</h5>
+		  <p>Deseja reiniciar?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reboot">Sim</a>
+		</div>
+	  </div>
 
+ <div id="modal3" class="modal">
+		<div class="modal-content">
+		  <h5>Reconfigurar</h5>
+		  <p>Deseja carregar as definições de fabrico?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
+		</div>
+	  </div>
+	  
+	  <div id="modal4" class="modal">
+		<div class="modal-content">
+		  <h5>Reiniciar</h5>
+		  <p>Deseja reiniciar?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/rebootSetup">Sim</a>
+		</div>
+	  </div>
 
 </main>
 

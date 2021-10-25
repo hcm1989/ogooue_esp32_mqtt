@@ -12,7 +12,7 @@
 	<script type="text/javascript" src="materialize.js"></script>
 	<title>Ogooué Atualização</title>
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 	<style>
 		header, main, footer {
 		padding-left: 300px;
@@ -28,37 +28,47 @@
 		background:#fff;
 		}
 		
+		.progress {
+            position: relative;
+            width: 660px;
+            height: 30px;
+            background: #819FF7;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px auto;
+        }
+                      
+        .progress__fill {
+            width: 0%;
+            height: 100%;
+            background: #0040FF;
+            transition: all 0.2s;
+        }
+                      
+        .progress__text {
+            position: absolute;
+            top: 50%;
+            right: 5px;
+            transform: translateY(-50%);
+            font: bold 14px 'Quicksand', sans-serif;
+            color: #ffffff;
+        }
+		
 	</style>
-	
-	
 	<script>
-	var connection = new WebSocket('ws://'+location.hostname+':4001/');
-	var temperatura = 0;
-	var humedad = 0;
+
 		document.addEventListener('DOMContentLoaded', function() {
 
 		var elems = document.querySelectorAll('.sidenav');
 		M.Sidenav.init(elems);
 		
+		var elems = document.querySelectorAll('.modal');
+		var instances = M.Modal.init(elems);	
+		
 		});
 		
-		
-		connection.onmessage = function(event){
-
-		var dados = event.data;
-		var data = JSON.parse(dados);
-		temperatura = data.Admin;
-		humedad = data.Pass;
-		document.getElementById("temp_meter").value = temperatura;
-		document.getElementById("temp_value").innerHTML = temperatura;
-		document.getElementById("hum_meter").value = humedad;
-		document.getElementById("hum_value").innerHTML = humedad;
-		console.log(temperatura);
-		console.log(humedad);
-}
-
-
 	</script>
+
 
 </head>
 <body>
@@ -70,11 +80,11 @@
 
   <nav id="navcolor"> 
    <div class="nav-wrapper">
-		<a class="brand-logo center"><span style="color:#616161">Atualização</span></a>
+		<a class="brand-logo"><span style="color:#616161">Atualização</span></a>
 		
-		<ul class="right hide-on-med-and-down">
+		<ul class="right hide-off-med-and-down">
 			<li><a href="/setup"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
-			<li><a href="#!"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
+			<li><a href="/logout"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
 		</ul>
 	</div>
   </nav>
@@ -92,8 +102,10 @@
     <li><div class="divider"></div></li>
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
-	<li><a class="waves-effect" href="#!"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal1"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal2"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
@@ -109,33 +121,39 @@
   <div class="col s12" style=" padding: 100px;"><p></p></div>
     <div class="col s12 m4 l2"><p></p></div>
     <div class="col s12 m4 l8" >
-      <div class="card blue-grey darken-1" style="border-radius:10px">
+      <div class="card grey lighten-3" style="border-radius:10px">
         <div class="card-content white-text">
-
-		<form action="/update" method="POST">
-			<div class="file-field input-field">
-				<div class="btn" style="border-radius:5px;">
-					<span class="material-icons">attach_file</span>
-					<span>Ficheiro</span>
-					<input type="file" >
+			<h6 class="center"  style="color: black;">Chip ID: #CHIP_ID#</h6>
+			<h6 class="center"  style="color: black;">Versão: #VERSION#</h6>
+			<form id="upload_form" action="/update" method="POST" enctype="multipart/form-data">
+				<div class="col s12 m4 l9">
+					<div class="file-field input-field">
+						<div class="btn" style="border-radius:5px;">
+							<span class="material-icons">attach_file</span>
+							<span>Ficheiro</span>
+							<input type="file" name="update" >
+						</div>
+						<div class="file-path-wrapper">
+							<input class="file-path validate" type="text" placeholder="Escolher um ficheiro com o formato bin">
+						</div>
+					</div>
 				</div>
-				
-				<div>
-					<input type="submit" value="Atualizar" class="btn right"   style="margin: 4px 20px; border-radius:5px;">
+				<div class="col s12 m4 l3">	
+					<div>
+						<input type="submit" value="Atualizar" class="btn right"   style="margin: 20px 5px; border-radius:5px;">
+					</div>
+				</div>	
+	
+				<br>
+				<div class="progress" style="height:24px; border-radius:5px; text-align: right;">
+					<!--<div class="determinate" style="width:10%;"> --->
+						<div class="progress__fill"></div>
+						<span class="progress__text">0%</span>
+					</div>
+					<div style="margin:5px;height:30px;"><h5  id="textUpdate" class="center"  style="color: black;"></h5></div>
 				</div>
-				
-				<div class="file-path-wrapper">
-					<input class="file-path validate" type="text" placeholder="Escolher um ficheiro com o formato bin">
-				</div>
-			</div>
-			<br>
-			<div class="progress" style="height:24px; border-radius:5px; text-align: right;">
-				<div class="determinate" style="width:10%;">10%</div>
-			</div>
-		</form>
-
-
-        </div>
+			</form>
+		</div>
 
       </div>
     </div> 
@@ -143,12 +161,29 @@
   </div>
             
 </div>
-
-
-
+<!-- Modal Structure -->
+	  <div id="modal1" class="modal">
+		<div class="modal-content">
+		  <h5>Reconfigurar</h5>
+		  <p>Deseja carregar as definições de fabrico?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
+		</div>
+	  </div>
+	  
+	  <div id="modal2" class="modal">
+		<div class="modal-content">
+		  <h5>Reiniciar</h5>
+		  <p>Deseja reiniciar?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/rebootSetup">Sim</a>
+		</div>
+	  </div>
+	<script type="text/javascript"src="update.js"></script>
 </main>
-
-
-
 </body>
 </html>

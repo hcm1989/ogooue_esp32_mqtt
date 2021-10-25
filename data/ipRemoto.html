@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!--Import materialize.css-->
+     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script type="text/javascript" src="materialize.js"></script>
+	<title>Ogooué Dashboard</title>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	
+	<style>
+		header, main, footer {
+		padding-left: 300px;
+		}
+
+		@media only screen and (max-width : 992px) {
+			header, main, footer {
+			padding-left: 0;
+			}	
+		}
+		
+		#navcolor{
+		background:#fff;
+		}
+		
+	</style>
+	
+	
+	<script>
+
+		document.addEventListener('DOMContentLoaded', function() {
+
+		var elems = document.querySelectorAll('.sidenav');
+		M.Sidenav.init(elems);
+		
+		var elems = document.querySelectorAll('.modal');
+		var instances = M.Modal.init(elems);
+		});
+		
+
+		
+	</script>
+
+</head>
+<body>
+
+
+<header>
+  <nav id="navcolor"> 
+   <div class="nav-wrapper">
+		<a class="brand-logo"><span style="color:#616161">IP Externo</span></a>
+		
+		<ul class="right hide-off-med-and-down">
+			<li><a href="/setup"><i class="material-icons left" style="color:#616161">person</i><span style="color:#616161">#http_username#</span></a></li>
+			<li><a href="/logout"><i class="material-icons left" style="color:#616161">exit_to_app</i><span style="color:#616161">Sair</span></a></li>
+		</ul>
+	</div>
+  </nav>
+  <ul id="slide-out" class="sidenav sidenav-fixed">
+    <li>
+	<div class="center">
+	<div class="user-view" class="center">
+		<a href="/dashboard">
+        <img class="responsive-img" src="logoOgooue" width="150">
+		</a>
+  </div>
+    </div>
+	</li>
+    <li><div class="divider"></div></li>
+    <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
+	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
+	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/ipRemoto"><i class="material-icons">policy</i>IP Externo</a></li>
+	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal1"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal2"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
+  </ul>
+  <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    
+	     
+</header>
+
+<main>
+
+
+
+<div class="container">
+	
+	<div class="row">
+		<div class="col s12">
+			<div class="card grey lighten-3" style="border-radius:10px">
+				<div class="card-content white-text">
+					<span class="card-title" style="color:black">IP Externo</span>
+					<table class="striped" style="color:black;">
+						<thead>
+							<tr >
+								<th>Nº</th>
+								<th>IP Externo</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>1</td>
+								<td>#IPRemoto0#</td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>#IPRemoto1#</td>
+							</tr> 						
+							<tr>
+								<td>3</td>
+								<td>#IPRemoto2#</td>
+							</tr>
+							<tr>
+								<td>4</td>
+								<td>#IPRemoto3#</td>
+							</tr> 						
+						</tbody>
+					</table>
+				</div>
+			</div>	
+		</div>
+	</div>			
+</div>
+
+<!-- Modal Structure -->
+	  <div id="modal1" class="modal">
+		<div class="modal-content">
+		  <h5>Reconfigurar</h5>
+		  <p>Deseja carregar as definições de fabrico?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
+		</div>
+	  </div>
+	  
+	  <div id="modal2" class="modal">
+		<div class="modal-content">
+		  <h5>Reiniciar</h5>
+		  <p>Deseja reiniciar?</p>
+		</div>
+		<div class="modal-footer">
+			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
+			<a  class="modal-close waves-effect waves-green btn-flat" href="/rebootSetup">Sim</a>
+		</div>
+	  </div>	
+
+</main>
+</body>
+</html>

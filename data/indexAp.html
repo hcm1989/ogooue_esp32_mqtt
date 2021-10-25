@@ -22,10 +22,43 @@
 		function button_save_wifi()
 		{
 			document.getElementById('wifi_form').submit();
-			console.log("aqui");
-		}	
+			//console.log("aqui");
+		}
+	
+	var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
+	
+	connection.onmessage = function(event){
+			var data_sensores = event.data;
+			var data = JSON.parse(data_sensores);
+			rssi_sinal = data.RSSI;
+	
+				switch(rssi_sinal){
+				case (0):{
+					document.getElementById("output-rssi_sinal").innerText="Excelente";
+					break;
+				}
+				case (1):{
+					document.getElementById("output-rssi_sinal").innerText="Bom";
+					break;
+				}
+				case (2):{
+					document.getElementById("output-rssi_sinal").innerText="Razoável";
+					break;
+				}
+				case (3):{
+					document.getElementById("output-rssi_sinal").innerText="Franco";
+					break;
+				}	
+				case (4):{
+					document.getElementById("output-rssi_sinal").innerText="n.d";
+					break;
+				}
+					default:
+					document.getElementById("output-rssi_sinal").innerText="Undefined";
+					break					
+			}
+	}
 	</script>
-
 </head>
 <body style="background:#F2F2F2">
     <div class="container">
@@ -33,12 +66,12 @@
         </p>
 
       <div class="row">
-        <div class="col s6">
+        <div class="col s12 m6 l6">
           <img class="responsive-img" src="logoOgooue" width="250">
           <h3><span style="color:#fb8c00">Juntos</span> <span style="color:#8bc34a">Inovamos</span></h3>
         </div>
         
-        <div class="col s6">
+        <div class="col s12 m6 l6">
           <div class="card white" style="border-radius:10px">
             <div class="card-content white-black" >
 			<span class="card-title"><h3><img class="responsive-img" src="baseline_wifi_black"> WIFI  Access Point </span></h3>
@@ -72,13 +105,13 @@
 						<label for="estado">Estado: #html_statusWifi#</label>
 					</div>
 					<div class="input-field col s6">
-						<label for="rssi">Sinal: #sinalEstadoWifi().c_str()#</label>
+						<label for="rssi">Sinal: <span id="output-rssi_sinal"></span></label>
 					</div>
 					<div class="input-field col s6">
 						<label for="ip_ap">IP Interno: #IP_AP#:#porta_webserver#</label>
 					</div>
 					<div class="input-field col s6">
-						<label for="ip_ap">IP Cliente: #IP#:#porta_webserver#</label>
+						<label for="ip_ap">IP Cliente: <a href="http://#IP#:#porta_webserver#/" target="_blank"> #IP#:#porta_webserver#</a></label>
 					</div>
 				</div>				
 				
@@ -92,14 +125,18 @@
   </div>
   
   
+  <div class="center"  style="margin:200px">
+
+  </div>
     <div class="row">
-      <div class="center"  style="margin:210px">
-        <div class="col s12">
+      <div class="center">
+        <div class="col s12 m12 l12">
           <h6>Patrocinadores:</h6>
-          <img class="responsive-img" src="logoMgert" width="180" >    <img class="responsive-img" src="logoEst" width="70">
+          <img class="responsive-img" src="logoMgert" width="150" >    <img class="responsive-img" src="logoEst" width="70">
         </div>
       </div>
     </div>
+	
 	
 		  <!-- Modal Structure -->
 	  <div id="modal1" class="modal">

@@ -22,7 +22,7 @@
 			sensorInput_38 = data.Input38;
 			sensorInputErrorDHT_5 = data.sensorErrorDHT5;
 			sensorInputErrorDHT_21 = data.sensorErrorDHT21;
-			console.log(sensorInputErrorDHT_21);
+			//console.log(sensorInputErrorDHT_21);
 			
 			if(sensorInputErrorDHT_5){
 				temperatura_5 = data.temp5;
