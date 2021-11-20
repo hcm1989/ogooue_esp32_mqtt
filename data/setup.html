@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!--Import materialize.css-->
-     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+     <!--<link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>-->
+	 <link type="text/css" rel="stylesheet" href="materialize.css"  media="screen,projection"/>
 
     <!--Let browser know website is optimized for mobile-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -35,9 +37,11 @@
 
 		document.addEventListener('DOMContentLoaded', function() {
 
-		var elems = document.querySelectorAll('.sidenav');
-		M.Sidenav.init(elems);
+			var elems = document.querySelectorAll('.sidenav');
+			M.Sidenav.init(elems);
 		
+		    var elems = document.querySelectorAll('.collapsible.popout');
+			var instances = M.Collapsible.init(elems);
 		});
 		
 
@@ -45,43 +49,9 @@
 			var elems = document.querySelectorAll('.modal');
 			var instances = M.Modal.init(elems);
 		});
-		
-			function button_save()
-			{
-				document.getElementById('admin_form').submit();
-			}
-
-			function button_save_network()
-			{
-				document.getElementById('network_wifi_form').submit();
-			}	
-
-			function button_save_connection()
-			{
-				document.getElementById('connection_form').submit();
-			}
-
-			
-			function button_off_ipEstatico()
-			{
-				document.getElementById('ip').disabled = true;
-				document.getElementById('subnet').disabled = true;
-				document.getElementById('gateway').disabled = true;
-				document.getElementById('dnsserver').disabled = true;
-				
-			}
-			
-			function button_on_ipEstatico()
-			{
-				document.getElementById('ip').disabled = false;
-				document.getElementById('subnet').disabled = false;
-				document.getElementById('gateway').disabled = false;
-				document.getElementById('dnsserver').disabled = false;
-			}
-			
-
+					
 	</script>
-
+	<script type="text/javascript"src="setup.js"></script>
 </head>
 <body>
 
@@ -117,8 +87,8 @@
 	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
 	<li><a class="waves-effect" href="/ipRemoto"><i class="material-icons">policy</i>IP Externo</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
-	<li><a class="waves-effect  modal-trigger" href="#modal3"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
-	<li><a class="waves-effect  modal-trigger" href="#modal4"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal4"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
+	<li><a class="waves-effect  modal-trigger" href="#modal5"><i class="material-icons">restart_alt</i>Reiniciar</a></li>
   </ul>
   <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
@@ -130,36 +100,40 @@
 
 
 <div class="container">
-	
-	<div class="row">
-		<div class="col s12">
-			<div class="card grey lighten-3" style="border-radius:10px">
-				<div class="card-content white-text">
-					<span class="card-title" style="color:black"><span class="material-icons" style="color:#8bc34a">person</span> Conta</span>
-						<div class="row">
-						<form  action="/userConfig" method="post" id="admin_form" >
-							<div class="input-field col s6">
-							  <input placeholder="" id="admin" type="text" name="user" value="#http_username#">
-							  <label for="admin">Administrador</label>
-							</div>
-							<div class="input-field col s6">
-							  <input  id="password" type="password" type="password" name="password" >
-							  <label for="password">Palavra-passe</label>
-							</div>
-							<div class="right">
-								<!-- Modal Trigger -->
-								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
-							</div>
-						</form>
-						</div>
+
+  <ul class="collapsible popout">
+    <li>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">person</i>Conta</div>
+      <div class="collapsible-body">
+		<span>
+			<div class="card-content white-text">
+				<div class="row">
+				<form  action="/userConfig" method="post" id="admin_form" >
+					<div class="input-field col s6">
+						<input placeholder="" id="admin" type="text" name="user" value="#http_username#">
+						<label for="admin">Administrador</label>
+					</div>
+					<div class="input-field col s6">
+						<input  id="password" type="password" type="password" name="password" >
+						<label for="password">Palavra-passe</label>
+					</div>
+					<div class="right">
+						<!-- Modal Trigger -->
+						<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal1">Gravar</a>
+					</div>
+					</form>
 				</div>
-			</div>
-
-
-			<div class="card grey lighten-3" style="border-radius:10px">
+			</div>	
+		</span>			
+	  </div>
+    </li>
+	
+    <li>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">wifi</i>Rede Wifi</div>
+		<div class="collapsible-body">
+			<span>
 				<div class="card-content white-text">
-					<span class="card-title" style="color:black"><span class="material-icons " style="color:#8bc34a">wifi</span> Rede Wifi</span>
-						<div class="row">
+					<div class="row">
 						<form  action="/networkConfig" method="post" id="network_wifi_form">
 							<div class="input-field col s6">
 								<input id="ssid" type="text"  name="ssid_config" value="#ssid_wifi#">
@@ -222,23 +196,21 @@
 								</div><br>
 							</div>
 							
-
-							
-
 							<div class="right">
 								<!-- Modal Trigger -->
 								<a class="waves-effect waves-light btn modal-trigger" type="submit"  style="border-radius:5px"   href="#modal2">Gravar</a>
 							</div>
 						</form>
-						</div>
-				</div>
-			</div>
-
-
-			<div class="card grey lighten-3" style="border-radius:10px">
-				<div class="card-content white-text">
-					<span class="card-title" style="color:black"><span class="material-icons" style="color:#8bc34a">settings_ethernet</span> Comunicação MQTT</span>
-						<div class="row">
+					</div>
+				</div>	  
+			</span>				
+		</div>
+    </li>
+    <li>
+      <div class="collapsible-header"><i class="material-icons" style="color:#8bc34a">settings_ethernet</i>Comunicação Server MQTT</div>
+		<div class="collapsible-body">
+			<span>
+					<div class="row">
 						<form  action="/connectionConfig" method="post" id="connection_form" >
 							<div class="input-field col s6">
 							  <input placeholder="" id="portMqtt" type="number" name="port_mqtt_config" value="#portMqtt#">
@@ -277,12 +249,13 @@
 							</div>
 
 						</form>
-						</div>
-				</div>
-			</div>	
-
-			
-		</div>
+					</div>
+			</span>
+		</div>	  
+	  </div>
+    </li>
+  </ul>
+	
 	
 		  <!-- Modal Structure -->
 	  <div id="modal1" class="modal">
@@ -307,11 +280,10 @@
 			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save_network()">Sim</a>
 		</div>
 	  </div>
-	  
-	  
+	  	  
 	  <div id="modal3" class="modal">
 		<div class="modal-content">
-		  <h5>Comunicação MQTT</h5>
+		  <h5>Comunicação Server MQTT</h5>
 		  <p>Gravar a alteração?</p>
 		</div>
 		<div class="modal-footer">
@@ -319,13 +291,8 @@
 			<a  class="modal-close waves-effect waves-green btn-flat" onClick="button_save_connection()">Sim</a>
 		</div>
 	  </div>
-
-
-  </div>
-</div>
-
-<!-- Modal Structure -->
-	  <div id="modal1" class="modal">
+	  
+	  <div id="modal4" class="modal">
 		<div class="modal-content">
 		  <h5>Reconfigurar</h5>
 		  <p>Deseja carregar as definições de fabrico?</p>
@@ -336,7 +303,7 @@
 		</div>
 	  </div>
 	  
-	  <div id="modal2" class="modal">
+	  <div id="modal5" class="modal">
 		<div class="modal-content">
 		  <h5>Reiniciar</h5>
 		  <p>Deseja reiniciar?</p>
@@ -346,30 +313,7 @@
 			<a  class="modal-close waves-effect waves-green btn-flat" href="/reboot">Sim</a>
 		</div>
 	  </div>
-
- <div id="modal3" class="modal">
-		<div class="modal-content">
-		  <h5>Reconfigurar</h5>
-		  <p>Deseja carregar as definições de fabrico?</p>
-		</div>
-		<div class="modal-footer">
-			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
-			<a  class="modal-close waves-effect waves-green btn-flat" href="/reconfig">Sim</a>
-		</div>
-	  </div>
-	  
-	  <div id="modal4" class="modal">
-		<div class="modal-content">
-		  <h5>Reiniciar</h5>
-		  <p>Deseja reiniciar?</p>
-		</div>
-		<div class="modal-footer">
-			<a  class="modal-close waves-effect waves-green btn-flat">Não</a>
-			<a  class="modal-close waves-effect waves-green btn-flat" href="/rebootSetup">Sim</a>
-		</div>
-	  </div>
-
+</div>
 </main>
-
 </body>
 </html>

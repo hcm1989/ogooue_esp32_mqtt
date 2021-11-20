@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!--Import materialize.css-->
-     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+     <!--<link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>-->
+	 <link type="text/css" rel="stylesheet" href="materialize.css"  media="screen,projection"/>
 
     <!--Let browser know website is optimized for mobile-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -30,7 +32,8 @@
 		
 		.progress {
             position: relative;
-            width: 660px;
+            <!---width: 660px;-->
+			width: relative;
             height: 30px;
             background: #819FF7;
             border-radius: 5px;
@@ -103,6 +106,7 @@
     <li><a class="waves-effect" href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
 	<li><a class="waves-effect" href="/setup"><i class="material-icons">settings_applications</i>Definições</a></li>
 	<li><a class="waves-effect" href="/statusInputOutput"><i class="material-icons">edit_note</i>Estados</a></li>
+	<li><a class="waves-effect" href="/ipRemoto"><i class="material-icons">policy</i>IP Externo</a></li>
 	<li><a class="waves-effect" href="/update"><i class="material-icons">cached</i>Atualização</a></li>
 	<li><a class="waves-effect  modal-trigger" href="#modal1"><i class="material-icons">settings_suggest</i>Reconfigurar</a></li>
 	<li><a class="waves-effect  modal-trigger" href="#modal2"><i class="material-icons">restart_alt</i>Reiniciar</a></li>

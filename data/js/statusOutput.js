@@ -82,10 +82,6 @@
 			function send_data(){
 				var led_estado= '{"Output33" :'+estado_button_33+' ,"\Output34\" :'+estado_button_34+' ,"\Output35\" :'+estado_button_35+' ,"\Output36\" :'+estado_button_36+' ,"\Output39\" :'+estado_button_39+'}';
 				connection.send(led_estado);
-					console.log("SEND Led 33 value: "); 
-					console.log(estado_button_33);
-					console.log("SEND Led 34 value: "); 
-					console.log(estado_button_34);
-					console.log("SEND Led value: "); 
-					console.log(led_estado);
+					//console.log("SEND Led 33 value: "); 
+					//console.log(estado_button_33);
 			}

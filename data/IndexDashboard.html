@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!--Import materialize.css-->
-     <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
-
+     <!--<link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>-->
+	 <link type="text/css" rel="stylesheet" href="materialize.css"  media="screen,projection"/>
+	 
     <!--Let browser know website is optimized for mobile-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	<script type="text/javascript" src="materialize.js"></script>
@@ -25,14 +27,12 @@
 		}
 		
 	</style>
-	
-	
+
 	<script>
 		var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
-
+		var connection1 = new WebSocket('ws://'+location.hostname+':#porta_websocketsAnalog#/');
 	</script>
 	<script type="text/javascript"src="dashboard.js"></script>
-
 </head>
 <body>
 
@@ -81,7 +81,7 @@
       <div class="card grey lighten-3" style="border-radius:10px">
         <div class="card-content black-text">
           <span class="card-title"><span class="material-icons" style="color:#8bc34a">settings_ethernet</span> Comunicação MQTT</span>
-          <p><b>Estado: </b><span class="material-icons" id="light-estado-mqtt" style="color:#616161;font-size: 18px;">circle</span> <span id="output-estado-mqtt"></span></p>
+          <p><b>Estado: </b><span class="material-icons" id="light-estado-mqtt" style="color:#616161;font-size: 18px;">circle</span> <span id="output-estado-mqtt"><span style="#clientStateColor#;"> #clientState# </span></span></p>
 		  <p><b>IP Master: </b> #ipMqtt#</p> 
 		  <p><b>Porta: </b> #portMqtt#</p>
 		  <p><b>Utilizar: </b> #userMqtt#</p>
@@ -136,7 +136,7 @@
 								<span id="hum_value21" style="display: inline-block;"> 2ºF </span>	
 								<span class="material-icons" style="color:#8bc34a">water_drop</span>								
 							</td>
-							<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-21">circle</span>  <span id="output-21"><span id="output-21"></span></span></td>
+							<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-21">circle</span><span id="output-21"></span></td>							
 						</tr> 
 				</tbody>
 			</table>
@@ -209,22 +209,22 @@
 				  </tr>
 				  <tr>
 					<td>14</td>
-					<td>CDI Piso -1</td>
+					<td>Sinalização Fase L1</td>
 					<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-14">circle</span>  <span id="output-14"></span></td>
 				  </tr>
 				  <tr>
 					<td>15</td>
-					<td>Sinalização Fase L1</td>
+					<td>Sinalização Fase L2</td>
 					<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-15">circle</span>  <span id="output-15"></span></td>
 				  </tr>
 				  <tr>
 					<td>16</td>
-					<td>Sinalização Fase L2</td>
+					<td>Sinalização Fase L3</td>
 					<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-16">circle</span>  <span id="output-16"></span></td>
 				  </tr>
 				  <tr>
 					<td>17</td>
-					<td>Sinalização Fase L3</td>
+					<td>Porta Quadro Eletrico</td>
 					<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-17">circle</span>  <span id="output-17"></span></td>
 				  </tr>
 				  <tr>
@@ -239,7 +239,7 @@
 				  </tr>
 				  <tr>
 					<td>37</td>
-					<td>Porta Quadro Eletrico</td>
+					<td>CDI/Botoneira Piso -1</td>
 					<td><span class="material-icons" style="color:#616161;font-size: 18px;" id="light-circle-37">circle</span>  <span id="output-37"></span></td>
 				  </tr>
 				  <tr>

@@ -1,25 +1,11 @@
-		
-		//var sensorInput_6=0;
-		//var sensorInput_10=0;
-		connection.onmessage = function(event){
+var temperatura_5 = 0;
+var humidade_5 = 0;	
+var temperatura_21 = 0;
+var humidade_21 = 0;
+
+		connection1.onmessage = function(event){
 			var data_sensores = event.data;
 			var data = JSON.parse(data_sensores);
-			sensorInput_6 = data.Input6;
-			sensorInput_7 = data.Input7;
-			sensorInput_8 = data.Input8;
-			sensorInput_9 = data.Input9;
-			sensorInput_10 = data.Input10;
-			sensorInput_11 = data.Input11;
-			sensorInput_12 = data.Input12;
-			sensorInput_13 = data.Input13;
-			sensorInput_14 = data.Input14;
-			sensorInput_15 = data.Input15;
-			sensorInput_16 = data.Input16;
-			sensorInput_17 = data.Input17;
-			sensorInput_19 = data.Input19;
-			sensorInput_20 = data.Input20;
-			sensorInput_37 = data.Input37;
-			sensorInput_38 = data.Input38;
 			sensorInputErrorDHT_5 = data.sensorErrorDHT5;
 			sensorInputErrorDHT_21 = data.sensorErrorDHT21;
 			//console.log(sensorInputErrorDHT_21);
@@ -63,9 +49,31 @@
 				document.getElementById("light-circle-21").style.color="#66bb6a" ;
 				document.getElementById("output-21").innerText="Ligado";
 			}
+								
+		}
+		
+		
+		connection.onmessage = function(event){
+			var data_sensores = event.data;
+			var data = JSON.parse(data_sensores);
+			sensorInput_6 = data.Input6;
+			sensorInput_7 = data.Input7;
+			sensorInput_8 = data.Input8;
+			sensorInput_9 = data.Input9;
+			sensorInput_10 = data.Input10;
+			sensorInput_11 = data.Input11;
+			sensorInput_12 = data.Input12;
+			sensorInput_13 = data.Input13;
+			sensorInput_14 = data.Input14;
+			sensorInput_15 = data.Input15;
+			sensorInput_16 = data.Input16;
+			sensorInput_17 = data.Input17;
+			sensorInput_19 = data.Input19;
+			sensorInput_20 = data.Input20;
+			sensorInput_37 = data.Input37;
+			sensorInput_38 = data.Input38;
 			
-			
-			
+				
 			if(sensorInput_6){
 				document.getElementById("light-circle-6").style.color="#66bb6a" ;
 				document.getElementById("output-6").innerText="Ligado";
@@ -156,10 +164,10 @@
 
 			if(sensorInput_17){
 				document.getElementById("light-circle-17").style.color="#66bb6a" ;
-				document.getElementById("output-17").innerText="Ligado";
+				document.getElementById("output-17").innerText="Aberta";
 			}else{
 				document.getElementById("light-circle-17").style.color="#616161" ;
-				document.getElementById("output-17").innerText="Desligado";
+				document.getElementById("output-17").innerText="Fechada";
 			}	
 
 			if(sensorInput_19){
@@ -180,10 +188,10 @@
 
 			if(sensorInput_37){
 				document.getElementById("light-circle-37").style.color="#66bb6a" ;
-				document.getElementById("output-37").innerText="Aberta";
+				document.getElementById("output-37").innerText="Ligado";
 			}else{
 				document.getElementById("light-circle-37").style.color="#616161" ;
-				document.getElementById("output-37").innerText="Fechada";
+				document.getElementById("output-37").innerText="Desligado";
 			}
 
 			if(sensorInput_38){

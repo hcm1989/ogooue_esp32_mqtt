@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
     <!--Import materialize.css-->
-    <link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>
+    <!--<link type="text/css" rel="stylesheet" href="materialize.min.css"  media="screen,projection"/>-->
+	<link type="text/css" rel="stylesheet" href="materialize.css"  media="screen,projection"/>
 
     <!--Let browser know website is optimized for mobile-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -25,7 +26,7 @@
 			//console.log("aqui");
 		}
 	
-	var connection = new WebSocket('ws://'+location.hostname+':#porta_websocket#/');
+	var connection = new WebSocket('ws://'+location.hostname+':#porta_websocketsAnalog#/');
 	
 	connection.onmessage = function(event){
 			var data_sensores = event.data;

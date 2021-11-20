@@ -1,4 +1,5 @@
    //Bibliotecas 
+#include "sha/sha_parallel_engine.h"
 #include <Streaming.h>
 #include <SPI.h>
 #include <WiFi.h>
@@ -15,10 +16,6 @@
 #include <DNSServer.h>
 
 
-//Declaração de variaveis 
-
-
-
 //Escolher do IP 
 #define IP WiFi.localIP()
 #define IP_AP WiFi.softAPIP()
@@ -28,10 +25,11 @@
 #define NUMPIXELS 1
 Adafruit_NeoPixel pixels(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
 Ticker timer;
-
+Ticker timer1;
 
 const uint32_t porta_webserver = 4000;
 const uint32_t porta_websocket = 4001;
+const uint32_t porta_websocketsAnalog = 4002;
 
 
 const char* PARAM_SSID = "ssid_config";
@@ -55,6 +53,8 @@ const char* PARAM_CHECKMQTT = "checkMqtt_config";
 unsigned long lastMsg = 0;
 #define MSG_BUFFER_SIZE  (50)
 char msg[MSG_BUFFER_SIZE];
+char msg1[MSG_BUFFER_SIZE];
+char msgTeste[MSG_BUFFER_SIZE];
 int value = 0;
 
 WiFiClient espClient;
@@ -104,6 +104,9 @@ float h_5;
 float t_5;
 float h_21;
 float t_21;
+
+int countError5;
+int countError21;
 
 int ERRODHT_5;
 int ERRODHT_21;
@@ -174,13 +177,20 @@ bool shouldReboot = false;
 
 const uint32_t chipID = (uint32_t)(ESP.getEfuseMac() >> 32); //O ID exclusivo do Chip
 const String CHIP_ID = String(chipID); // Apresentar no code HTML
-const String VERSION = "1.1"; //Versão de actualização
+const String VERSION = "1.1.1"; //Versão de actualização
 
 AsyncWebServer server(porta_webserver);
+
 WebSocketsServer websockets(porta_websocket);
+WebSocketsServer websocketsAnalog(porta_websocketsAnalog);
 
 
-String hexStr(const unsigned long &h, const byte &l = 4) {
+void enviarDados();
+void enviarDadosDigitalInOut();
+
+
+String hexStr(const unsigned long &h, const byte &l = 4) 
+{
   // Retorna valor em formato hexadecimal
   String s;
   s= String(h, HEX);
@@ -241,9 +251,6 @@ void setupWifi()
                   Serial << "Estado:" << html_statusWifi << endl;
                   Serial << "Rede: " << ssid_wifi << endl;
                   Serial << "Endereco IP Dinamico: " << IP << " Porta: "<< porta_webserver << endl;
-                  //Serial << "Sinal Wifi: " << String(WiFi.RSSI())<< endl;
-                  //Serial << "Sinal Wifi: " << HTML_RSSI<< endl;
-                  //Serial << "RSSI: " << sinalEstadoWifi()<< endl;
                   ledPixel(2);
                   break;
              }
@@ -309,28 +316,6 @@ String statusNomeWifi()
 
 
 
-int getSinalEstadoMQTT()
-{ 
-  if (configMqtt)
-  {
-    //html_statusMQTT = "Ligado";
-    html_statusMQTT=0;
-  }else{
-    //html_statusMQTT = "Desligado";
-    html_statusMQTT=1;
-  }
-    if (html_statusErroMQTT)
-  {
-    //html_statusMQTT = "Falhou";
-    html_statusMQTT=2;
-  }
-
-    //Serial << "Estado MQTT: " <<html_statusMQTT << endl;
-   return html_statusMQTT;
-}
-
-
-
 int getSinalEstadoWifi()
 {
   int statusRssi;
@@ -362,7 +347,8 @@ int getSinalEstadoWifi()
 
 
 
-class CaptiveRequestHandler : public AsyncWebHandler {
+class CaptiveRequestHandler : public AsyncWebHandler 
+{
 public:
   CaptiveRequestHandler() {}
   virtual ~CaptiveRequestHandler() {}
@@ -385,7 +371,7 @@ public:
               s.replace(F("#porta_webserver#")       , String(porta_webserver));
               s.replace(F("#statusNomeWifi().c_str()#")       , statusNomeWifi().c_str());
               s.replace(F("#html_statusWifi#")       , String(html_statusWifi));
-              s.replace(F("#porta_websocket#")       , String(porta_websocket));
+              s.replace(F("#porta_websocketsAnalog#")       , String(porta_websocketsAnalog));
               
               //Enviar os dados
               request->send(200, F("text/html"), s);
@@ -411,7 +397,8 @@ String ipStr(const IPAddress &ip)
 
 
 
-uint8_t* getIpBytes(char* ip) {
+uint8_t* getIpBytes(char* ip) 
+{
     uint8_t* ipBytes = (uint8_t*)malloc(sizeof(uint8_t) * 5);
     int index = 0;
     char* token = strtok(ip, ".");
@@ -427,7 +414,8 @@ uint8_t* getIpBytes(char* ip) {
 
 
 
-uint32_t* getPort(char* port) {
+uint32_t* getPort(char* port) 
+{
     uint32_t* portBytes = (uint32_t*)malloc(sizeof(uint32_t));
     int index = 0;
     
@@ -443,8 +431,8 @@ void  configReset()
 {
   //configuração de Defeito
   strlcpy(id, "Ogooue Client", sizeof(id)); 
-  strlcpy(ssid_wifi, "NOS-7BDF", sizeof(ssid_wifi)); 
-  strlcpy(pw, "M1QWZUNZ", sizeof(pw)); 
+  strlcpy(ssid_wifi, "", sizeof(ssid_wifi)); 
+  strlcpy(pw, "", sizeof(pw)); 
   strlcpy(http_username, "Ogooue", sizeof(http_username)); 
   strlcpy(http_password, "admin", sizeof(http_password));
   strlcpy(ipEst, "0.0.0.0", sizeof(ipEst));
@@ -452,13 +440,13 @@ void  configReset()
   strlcpy(gateway, "0.0.0.0", sizeof(gateway));
   strlcpy(dnsserver, "0.0.0.0", sizeof(dnsserver));
   strlcpy(portMqtt, "1883", sizeof(portMqtt));
-  strlcpy(ipMqtt, "192.168.1.129", sizeof(ipMqtt));
+  strlcpy(ipMqtt, "10.10.0.104", sizeof(ipMqtt));
   strlcpy(userMqtt, "admin", sizeof(userMqtt)); 
   strlcpy(pwMqtt, "admin", sizeof(pwMqtt));
   ipEstatico = false;
   configMqtt = false;
   configSoftAp = true; 
-  configWifi = true;
+  configWifi = false;
   configWifiFalha = false;
 }
 
@@ -497,7 +485,7 @@ boolean configRead()
     ipEstatico = jsonConfig["ipEstatico"]     | false;
     configMqtt = jsonConfig["configMqtt"]     | false;
     configSoftAp = jsonConfig["configSoftAp"]     | true;
-    configWifi = jsonConfig["configWifi"]     | true;
+    configWifi = jsonConfig["configWifi"]     | false;
     configWifiFalha = jsonConfig["configWifiFalha"]     | false;
     
     file.close();
@@ -565,31 +553,49 @@ void callback(char* topic, byte* payload, unsigned int length)
     }
 
 
-    // Switch on the LED if an 1 was received as first character
-    if ((char)payload[0] == '0') 
-    {
-      estadoLed33=0;
-      statusLed33(estadoLed33);
-      //digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
-      // but actually the LED is on; this is because
-      // it is active low on the ESP-01)
-    } 
-    else {
-      //digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
-      estadoLed33=1;
-      statusLed33(estadoLed33);
+    if ((String)topic == "inTopic"){
+      // Switch on the LED if an 1 was received as first character
+      if ((char)payload[0] == '0'){
+        estadoLed33=0;
+        statusLed33(estadoLed33);
+            snprintf (msgTeste, MSG_BUFFER_SIZE, "Teste 33 %ld", estadoLed33);
+    Serial << "Publish message: " <<endl;
+    Serial << msgTeste << endl;
+    client.publish("outTopic2", msgTeste); 
+        //digitalWrite(BUILTIN_LED, LOW);   // Turn the LED on (Note that LOW is the voltage level
+        // but actually the LED is on; this is because
+        // it is active low on the ESP-01)
+      } 
+      else {
+        //digitalWrite(BUILTIN_LED, HIGH);  // Turn the LED off by making the voltage HIGH
+        estadoLed33=1;
+        statusLed33(estadoLed33);
+            snprintf (msgTeste, MSG_BUFFER_SIZE, "Teste 33 %ld", estadoLed33);
+    Serial << "Publish message: " <<endl;
+    Serial << msgTeste << endl;
+    client.publish("outTopic2", msgTeste); 
+      }
     }
+    
+    if ((String)topic == "inTopic1"){
+        if ((char)payload[0] == '0'){
+          estadoLed34=0;
+          statusLed34(estadoLed33);
+        } 
+        else {
+          estadoLed34=1;
+          statusLed34(estadoLed33);
+        }
+    }
+      
 }
 
 
 
 void reconnect() 
 {
-  byte b = 0;
-  // Loop until we're reconnected
-  while (!client.connected() && b<2) 
+  while (!client.connected()) 
   {
-  b++;
     Serial << "Attempting MQTT connection..." << endl;
     // Create a random client ID
     String clientId = "ES32Client-";
@@ -600,14 +606,17 @@ void reconnect()
       Serial << "connected" << endl;
       // Once connected, publish an announcement...
       client.publish("outTopic", "hello world");
+      client.publish("outTopic1", "channel teste");
+      client.publish("outTopic2", "channel teste");
       // ... and resubscribe
       client.subscribe("inTopic");
+      client.subscribe("inTopic1");
     } 
     else {
       html_statusErroMQTT=1;
       Serial << "failed, rc=" <<  client.state() << " try again in 5 seconds" << endl;
       // Wait 5 seconds before retrying
-      delay(500);
+      delay(300);
     }
   }
 }
@@ -622,15 +631,33 @@ void sendMessageMqtt()
     lastMsg = now;
     ++value;
     snprintf (msg, MSG_BUFFER_SIZE, "hello world #%ld", value);
+    snprintf (msg1, MSG_BUFFER_SIZE, "estadoLed33 #%ld", estadoLed33);
     Serial << "Publish message: " <<endl;
     Serial << msg << endl;
     client.publish("outTopic", msg); 
+    client.publish("outTopic1", msg1); 
   }
 }
+/*
+void sendMessageMqttTeste()
+{
 
-void onUpload(AsyncWebServerRequest *request, String filename, size_t index, uint8_t *data, size_t len, bool final){
+
+    snprintf (msgTeste, MSG_BUFFER_SIZE, "Teste 33 %ld", estadoLed33);
+    Serial << "Publish message: " <<endl;
+    Serial << msgTeste << endl;
+    client.publish("outTopic2", msgTeste); 
+  
+}
+
+*/
+
+void onUpload(AsyncWebServerRequest *request, String filename, size_t index, uint8_t *data, size_t len, bool final)
+{
   //Handle upload
 }
+
+
 
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) 
 {
@@ -642,6 +669,8 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
         case WStype_CONNECTED: 
         {
             IPAddress ip = websockets.remoteIP(num);
+            IPAddress ip2 = websocketsAnalog.remoteIP(num);
+            
             Serial.printf("[%u] Connected from %d.%d.%d.%d url: %s\n", num, ip[0], ip[1], ip[2], ip[3], payload);
         }
         break;
@@ -656,6 +685,7 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
                 Serial << "deserializeJson() failed: " << error.c_str() << endl;
                 return;
               }
+            
 
             estadoLed33 = doc["Output33"];// Estado 0 ou 1
             statusLed33(estadoLed33);
@@ -670,11 +700,7 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
             statusLed36(estadoLed36);
 
             estadoLed39 = doc["Output39"];// Estado 0 ou 1
-            statusLed39(estadoLed39);
-
-
-            //digitalWrite(BUILTIN_LED,estadoLed);
-              
+            statusLed39(estadoLed39);             
             }          
 }
 
@@ -718,7 +744,6 @@ void setup()
        return;
     }
 
-
     //Leitura da configuração
     configRead();
      
@@ -751,12 +776,18 @@ void setup()
         request->send(SPIFFS, "/js/materialize.js", "text/javascript");
     });
 
-        server.on("/dashboard.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+    server.on("/dashboard.js", HTTP_GET, [](AsyncWebServerRequest * request) 
     {
         request->send(SPIFFS, "/js/dashboard.js", "text/javascript");
     });
 
-        server.on("/statusInput.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+
+    server.on("/dashboardDHT.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+    {
+        request->send(SPIFFS, "/js/dashboardDHT.js", "text/javascript");
+    });
+
+    server.on("/statusInput.js", HTTP_GET, [](AsyncWebServerRequest * request) 
     {
         request->send(SPIFFS, "/js/statusInput.js", "text/javascript");
     });
@@ -770,10 +801,20 @@ void setup()
     {
         request->send(SPIFFS, "/js/update.js", "text/javascript");
     });
+
+    server.on("/setup.js", HTTP_GET, [](AsyncWebServerRequest * request) 
+    {
+        request->send(SPIFFS, "/js/setup.js", "text/javascript");
+    });
   
     server.on("/materialize.min.css", HTTP_GET, [](AsyncWebServerRequest * request) 
     {
         request->send(SPIFFS, "/css/materialize.min.css", "text/css");
+    });
+
+    server.on("/materialize.css", HTTP_GET, [](AsyncWebServerRequest * request) 
+    {
+        request->send(SPIFFS, "/css/materialize.css", "text/css");
     });
   
     server.on("/favicon.ico", HTTP_GET, [](AsyncWebServerRequest * request) 
@@ -792,7 +833,8 @@ void setup()
            request->send(SPIFFS, "/errorLogin.html", "text/html");  
       } 
     });
-    
+
+
     server.on("/configWifi", HTTP_POST, [](AsyncWebServerRequest * request)
     { 
         String ssid_config;
@@ -845,12 +887,12 @@ void setup()
     
     uint32_t* portMqttBytes = getPort(portMqtt);
 
-// HTML roo
+// HTML root
     server.on("/", HTTP_GET, [](AsyncWebServerRequest * request)
     { 
           File file = SPIFFS.open("/IndexDashboard.html", "r");
             if (file) {
-              file.setTimeout(100);
+              file.setTimeout(200);
               String s = file.readString();
               file.close();
               // Atualiza conteúdo 
@@ -858,7 +900,9 @@ void setup()
               s.replace(F("#ssid_wifi#")       , ssid_wifi);
               
               s.replace(F("#ip#")       , ipStr(IP));
+              
               s.replace(F("#porta_webserver#")       , String(porta_webserver));
+              s.replace(F("#porta_websocketsAnalog#")       , String(porta_websocketsAnalog)); 
               s.replace(F("#http_username#")       , http_username);
               s.replace(F("#porta_websocket#")       , String(porta_websocket));
               s.replace(F("#html_statusWifi#")       , String(html_statusWifi));
@@ -870,7 +914,9 @@ void setup()
               s.replace(F("#estadoConfigSoftAp#") , configSoftAp ? "Ligado" : "Desligado");
               s.replace(F("#estadoConfigSoftApColor#") , configSoftAp ? "color:#66bb6a" : "color:#616161");
               s.replace(F("#NomeAP#")       , id);
-
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:#eeeeee ");
+              
               //Enviar os dados
               request->send(200, F("text/html"), s);
    
@@ -888,7 +934,8 @@ void setup()
 
 
     //HTML dashboard
-    server.on("/dashboard", HTTP_POST, [](AsyncWebServerRequest *request){
+    server.on("/dashboard", HTTP_POST, [](AsyncWebServerRequest *request)
+    {
 
         if (request->hasParam(PARAM_USER, true)) {
             admin = request->getParam(PARAM_USER, true)->value();
@@ -897,7 +944,7 @@ void setup()
             password_login = request->getParam(PARAM_PASSWORD, true)->value();
         }
         
-        if(String(http_username) == admin && String(http_password) == password_login){
+        if((String(http_username) == admin && String(http_password) == password_login)&& !html_statusErroMQTT){
 
           File file = SPIFFS.open("/dashboard.html", "r");
             if (file) {
@@ -909,9 +956,10 @@ void setup()
               s.replace(F("#ssid_wifi#")       , ssid_wifi);
               
               s.replace(F("#ip#")       , ipStr(IP));
-              s.replace(F("#porta_webserver#")       , String(porta_webserver));
+              s.replace(F("#porta_webserver#")       , String(porta_webserver));              
               s.replace(F("#http_username#")       , http_username);
               s.replace(F("#porta_websocket#")       , String(porta_websocket));
+              s.replace(F("#porta_websocketsAnalog#")       , String(porta_websocketsAnalog));
               s.replace(F("#html_statusWifi#")       , String(html_statusWifi));
 
               s.replace(F("#portMqtt#")       , portMqtt);
@@ -921,8 +969,9 @@ void setup()
               s.replace(F("#estadoConfigSoftAp#") , configSoftAp ? "Ligado" : "Desligado");
               s.replace(F("#estadoConfigSoftApColor#") , configSoftAp ? "color:#66bb6a" : "color:#616161");
               s.replace(F("#NomeAP#")       , id);
-
-              //s.replace(F("#IPRemoto1#")       , ipStr(websockets.remoteIP(numcopy)));
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:#eeeeee ");
+              
 
               //Enviar os dados
               request->send(200, F("text/html"), s);  
@@ -930,15 +979,35 @@ void setup()
             else {
               server.onNotFound(notFile);
             }   
-        }
-        else {
+        }else if((String(http_username) == admin && String(http_password) == password_login)&& html_statusErroMQTT){
+
+           File file = SPIFFS.open("/connectMQTT.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo 
+              s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#ipMqtt#")       , ipMqtt);
+              s.replace(F("#checkConfigMqtt#")  ,  configMqtt ? " checked" : "");
+              
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "Ligado");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:green");
+
+              //Enviar os dados
+              request->send(200, F("text/html"), s);  
+            }else {
+              server.onNotFound(notFile);
+            }           
+        }else {
           request->send(SPIFFS, "/errorLogin.html", "text/html");
         }
     });
 
 
-    server.on("/setup", HTTP_GET, [](AsyncWebServerRequest *request){
-        if(String(http_username) == admin && String(http_password) == password_login){
+    server.on("/setup", HTTP_GET, [](AsyncWebServerRequest *request)
+    {
+        if((String(http_username) == admin && String(http_password) == password_login)&& !html_statusErroMQTT){
 
         File file = SPIFFS.open("/setup.html", "r");
             if (file) {
@@ -972,32 +1041,48 @@ void setup()
             else {
               server.onNotFound(notFile);
             }   
-        } 
-        else {
+        } else if((String(http_username) == admin && String(http_password) == password_login)&& html_statusErroMQTT){
+
+           File file = SPIFFS.open("/connectMQTT.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo 
+              s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#ipMqtt#")       , ipMqtt);
+              s.replace(F("#checkConfigMqtt#")  ,  configMqtt ? " checked" : "");
+              
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "Ligado");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:green");
+
+              //Enviar os dados
+              request->send(200, F("text/html"), s);  
+            }else {
+              server.onNotFound(notFile);
+            }           
+        }else {
             request->send(SPIFFS, "/errorLogin.html", "text/html");
          }
     });
 
 
   // upload a file to /upload
-    server.on("/upload", HTTP_POST, [](AsyncWebServerRequest *request){
+    server.on("/upload", HTTP_POST, [](AsyncWebServerRequest *request)
+    {
       request->send(200);
     }, onUpload);
   
     // send a file when /index is requested
-    server.on("/index", HTTP_ANY, [](AsyncWebServerRequest *request){
+    server.on("/index", HTTP_ANY, [](AsyncWebServerRequest *request)
+    {
       request->send(SPIFFS, "/index.html");
     });
 
-/*
-  server.on("/update", HTTP_GET, [](AsyncWebServerRequest *request){
-    request->send(200, "text/html", "<form method='POST' action='/update' enctype='multipart/form-data'><input type='file' name='update'><input type='submit' value='Update'></form>");
-  });
-  */
 
-    server.on("/update", HTTP_GET, [](AsyncWebServerRequest *request){
-      
-        if(String(http_username) == admin && String(http_password) == password_login){
+    server.on("/update", HTTP_GET, [](AsyncWebServerRequest *request)
+    {
+        if((String(http_username) == admin && String(http_password) == password_login)&& !html_statusErroMQTT){
           
           File file = SPIFFS.open("/update.html", "r");
             if (file) {
@@ -1012,24 +1097,38 @@ void setup()
 
               //Enviar os dados
               request->send(200, F("text/html"), s);  
-            } 
-            else {
+            }else {
               server.onNotFound(notFile);
             }   
-        }
-        else {
+        }else if((String(http_username) == admin && String(http_password) == password_login)&& html_statusErroMQTT){
+
+           File file = SPIFFS.open("/connectMQTT.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo 
+              s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#ipMqtt#")       , ipMqtt);
+              s.replace(F("#checkConfigMqtt#")  ,  configMqtt ? " checked" : "");
+              
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "Ligado");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:green");
+
+              //Enviar os dados
+              request->send(200, F("text/html"), s);  
+            }else {
+              server.onNotFound(notFile);
+            }          
+        }else {
           request->send(SPIFFS, "/errorLogin.html", "text/html");
         }
     });    
     
 
-
     server.on("/update", HTTP_POST, [](AsyncWebServerRequest *request)
     {
       shouldReboot = !Update.hasError();
-      /*AsyncWebServerResponse *response = request->beginResponse(200, "text/plain", shouldReboot?"OK":"FAIL");
-      response->addHeader("Connection", "close");
-      request->send(response);*/
 
       if (shouldReboot) {
             request->send(200, F("text/html"), F("<html><meta charset='UTF-8'><script>alert('OK');history.back()</script></html>"));
@@ -1062,11 +1161,12 @@ void setup()
   });
 
 
-    server.on("/userConfig", HTTP_POST, [](AsyncWebServerRequest *request){
+    server.on("/userConfig", HTTP_POST, [](AsyncWebServerRequest *request)
+    {
       if(String(http_username) == admin && String(http_password) == password_login){
         String admin_config;
         String password_config;
-                String ip_estatico;
+        String ip_estatico;
         String subnet_config;
         String gateway_config;
         String dnsserver_config;
@@ -1107,7 +1207,8 @@ void setup()
     });
     
 
-    server.on("/networkConfig", HTTP_POST, [](AsyncWebServerRequest *request){
+    server.on("/networkConfig", HTTP_POST, [](AsyncWebServerRequest *request)
+    {
       if(String(http_username) == admin && String(http_password) == password_login){
         String ssid_config;
         String password_wifi_config;
@@ -1211,7 +1312,8 @@ void setup()
     });
 
 
-    server.on("/connectionConfig", HTTP_POST, [](AsyncWebServerRequest *request){
+    server.on("/connectionConfig", HTTP_POST, [](AsyncWebServerRequest *request)
+    {
       if(String(http_username) == admin && String(http_password) == password_login){
         String port_mqtt_config;
         String ip_mqtt_config;
@@ -1288,16 +1390,17 @@ void setup()
 
     server.on("/statusInputOutput", HTTP_GET, [](AsyncWebServerRequest * request)
     { 
-      if(String(http_username) == admin && String(http_password) == password_login){
+      if((String(http_username) == admin && String(http_password) == password_login)&& !html_statusErroMQTT){
                 
         File file = SPIFFS.open("/statusInputOutput.html", "r");
             if (file) {
-              file.setTimeout(100);
+              file.setTimeout(200);
               String s = file.readString();
               file.close();
               // Atualiza conteúdo dinâmico;
               s.replace(F("#http_username#")       , http_username);
               s.replace(F("#porta_websocket#")       , String(porta_websocket));
+              s.replace(F("#porta_websocketsAnalog#")       , String(porta_websocketsAnalog));
 
               s.replace(F("#estadoLed33#") , estadoLed33 ? "checked" : "");
               s.replace(F("#estadoButton33#") , estadoLed33 ? "true" : "false");
@@ -1335,9 +1438,29 @@ void setup()
             else {
               server.onNotFound(notFile);
             }  
-      }else {
+            }else if((String(http_username) == admin && String(http_password) == password_login)&& html_statusErroMQTT){
+
+            File file = SPIFFS.open("/connectMQTT.html", "r");
+              if (file) {
+                file.setTimeout(100);
+                String s = file.readString();
+                file.close();
+                // Atualiza conteúdo 
+                s.replace(F("#http_username#")       , http_username);
+                s.replace(F("#ipMqtt#")       , ipMqtt);
+                s.replace(F("#checkConfigMqtt#")  ,  configMqtt ? " checked" : "");
+                
+                s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "Ligado");
+                s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:green");
+  
+                //Enviar os dados
+                request->send(200, F("text/html"), s);  
+              } else {
+              server.onNotFound(notFile);
+              }          
+          }else {
            request->send(SPIFFS, "/errorLogin.html", "text/html");  
-      }
+        }
     });
 
 
@@ -1359,9 +1482,10 @@ void setup()
     });
 
 
-    server.on("/ipRemoto", HTTP_GET, [](AsyncWebServerRequest *request){
+    server.on("/ipRemoto", HTTP_GET, [](AsyncWebServerRequest *request)
+    {
       
-        if(String(http_username) == admin && String(http_password) == password_login){
+        if((String(http_username) == admin && String(http_password) == password_login)&& !html_statusErroMQTT){
           
           File file = SPIFFS.open("/ipRemoto.html", "r");
             if (file) {
@@ -1377,12 +1501,30 @@ void setup()
 
               //Enviar os dados
               request->send(200, F("text/html"), s);  
-            } 
-            else {
+            }else {
               server.onNotFound(notFile);
             }   
-        }
-        else {
+        }else if((String(http_username) == admin && String(http_password) == password_login)&& html_statusErroMQTT){
+
+           File file = SPIFFS.open("/connectMQTT.html", "r");
+            if (file) {
+              file.setTimeout(100);
+              String s = file.readString();
+              file.close();
+              // Atualiza conteúdo 
+              s.replace(F("#http_username#")       , http_username);
+              s.replace(F("#ipMqtt#")       , ipMqtt);
+              s.replace(F("#checkConfigMqtt#")  ,  configMqtt ? " checked" : "");
+              
+              s.replace(F("#clientState#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "Falha na ligação" : "Ligado");
+              s.replace(F("#clientStateColor#") , (configMqtt && (client.state()== -2 || client.state()== -1)) ? "color:red" : "color:green");
+
+              //Enviar os dados
+              request->send(200, F("text/html"), s);  
+            }else {
+              server.onNotFound(notFile);
+            }          
+        }else {
           request->send(SPIFFS, "/errorLogin.html", "text/html");
         }
     });    
@@ -1412,18 +1554,24 @@ void setup()
       }
     });
 
+
     server.onFileUpload(onUpload);
     server.onNotFound(notFound);
     server.begin();
   
     websockets.begin();
+    websocketsAnalog.begin();
+    
     websockets.onEvent(webSocketEvent);
+    websocketsAnalog.onEvent(webSocketEvent);
 
     //Ligação doMQTT
     client.setServer(ipMqtt, portMqttBytes[0]); 
     client.setCallback(callback);
 
-    timer.attach(0.5,enviarDados);
+
+    timer.attach(0.1,enviarDadosDigitalInOut);
+    timer1.attach(2,enviarDados);
 }
 
 
@@ -1431,14 +1579,17 @@ void setup()
 void loop() 
 {       
     websockets.loop();
-    
+    websocketsAnalog.loop();
+     //websockets.broadcastTXT(JSON_Data);
+     
     dnsServer.processNextRequest();
 
-    if(configMqtt && !html_statusErroMQTT){
+    if(configMqtt){
       client.loop();
       if (!client.connected()) {
         reconnect();
       }
+      html_statusErroMQTT=0;
       sendMessageMqtt();
     }
 
@@ -1476,15 +1627,26 @@ void ledPixel(int led_funcao)
             pixels.setPixelColor(0, pixels.Color(20, 0, 0));
             pixels.show();
             break;
-        }   
-
-             
+        }               
     }
 }
 
 
 
-void enviarDados() 
+int getStatusMqtt()
+{
+    if (configMqtt){
+      html_statusMQTT = client.state();
+    }else{
+      html_statusMQTT =8;
+    }
+    return html_statusMQTT;
+}
+
+
+
+
+void enviarDadosDigitalInOut() 
 {
       SENSOR_INPUT_6 = digitalRead(BUILTIN_6);
       SENSOR_INPUT_7 = digitalRead(BUILTIN_7);
@@ -1503,67 +1665,98 @@ void enviarDados()
       SENSOR_INPUT_37 = digitalRead(BUILTIN_37);
       SENSOR_INPUT_38 = digitalRead(BUILTIN_38);
 
+      statusMQTT_dashboard =getStatusMqtt();
+      
+      String JSON_Data_Input = "{\"Input6\":";
+      JSON_Data_Input += SENSOR_INPUT_6;
+      JSON_Data_Input += ",\"Input7\":";
+      JSON_Data_Input += SENSOR_INPUT_7;
+      JSON_Data_Input += ",\"Input8\":";
+      JSON_Data_Input += SENSOR_INPUT_8;
+      JSON_Data_Input += ",\"Input9\":";
+      JSON_Data_Input += SENSOR_INPUT_9;
+      JSON_Data_Input += ",\"Input10\":";
+      JSON_Data_Input += SENSOR_INPUT_10;
+      JSON_Data_Input += ",\"Input11\":";
+      JSON_Data_Input += SENSOR_INPUT_11;
+      JSON_Data_Input += ",\"Input12\":";
+      JSON_Data_Input += SENSOR_INPUT_12;
+      JSON_Data_Input += ",\"Input13\":";
+      JSON_Data_Input += SENSOR_INPUT_13;
+      JSON_Data_Input += ",\"Input14\":";
+      JSON_Data_Input += SENSOR_INPUT_14;
+      JSON_Data_Input += ",\"Input15\":";
+      JSON_Data_Input += SENSOR_INPUT_15;
+      JSON_Data_Input += ",\"Input16\":";
+      JSON_Data_Input += SENSOR_INPUT_16;
+      JSON_Data_Input += ",\"Input17\":";
+      JSON_Data_Input += SENSOR_INPUT_17;
+      JSON_Data_Input += ",\"Input19\":";
+      JSON_Data_Input += SENSOR_INPUT_19;
+      JSON_Data_Input += ",\"Input20\":";
+      JSON_Data_Input += SENSOR_INPUT_20;
+      JSON_Data_Input += ",\"Input37\":";
+      JSON_Data_Input += SENSOR_INPUT_37;
+      JSON_Data_Input += ",\"Input38\":";
+      JSON_Data_Input += SENSOR_INPUT_38;
+      JSON_Data_Input += ",\"estMQTT\":";
+      JSON_Data_Input += statusMQTT_dashboard;
+      JSON_Data_Input += ",\"Output33\":";
+      JSON_Data_Input += estadoLed33;
+      JSON_Data_Input += ",\"Output34\":";
+      JSON_Data_Input += estadoLed34;
+      JSON_Data_Input += ",\"Output35\":";
+      JSON_Data_Input += estadoLed35;
+      JSON_Data_Input += ",\"Output36\":";
+      JSON_Data_Input += estadoLed36;
+      JSON_Data_Input += ",\"Output39\":";
+      JSON_Data_Input += estadoLed39;
+      JSON_Data_Input += "}";
+      
+      websockets.broadcastTXT(JSON_Data_Input);
+}
+
+
+
+void enviarDados() 
+{
       h_5 = dht_5.readHumidity();
-      t_5 = dht_5.readTemperature();
+      t_5 = dht_5.readTemperature();      
+      if ((isnan(h_5) || isnan(t_5))&& countError5 < 4) {
+      //Serial<<"Erro no sensor DHT11_5!"<<endl;
+        ERRODHT_5 = 1;
+        countError5 ++;
+      return;
+      }else if (countError5 > 3 && (isnan(h_5) || isnan(t_5))){
+        //Serial << "TEste_5  5: "<<countError5<<endl;
+        ERRODHT_5 = 1;
+        h_5=0.0;
+        t_5=0.0;
+      }else {
+        ERRODHT_5 = 0; 
+        countError5 = 0;
+      }
+
       h_21 = dht_21.readHumidity();
       t_21 = dht_21.readTemperature();
-
-      if (isnan(h_5) || isnan(t_5)) {
+      if ((isnan(h_21) || isnan(t_21))&& countError21 < 4) {
       //Serial<<"Erro no sensor DHT11_5!"<<endl;
-      ERRODHT_5 = 1;
-      h_5=0.0;
-      t_5=0.0;
-      //return;
+        ERRODHT_21 = 1;
+        countError21 ++;
+      return;
+      }else if (countError21 > 3 && (isnan(h_21) || isnan(t_21))){
+        //Serial << "TEste_5  5: "<<countError5<<endl;
+        ERRODHT_21 = 1;
+        h_21=0.0;
+        t_21=0.0;
       }else {
-       ERRODHT_5 = 0; 
+        ERRODHT_21 = 0; 
+        countError21 = 0;
       }
-      
-      if (isnan(h_21) || isnan(t_21)) {
-     // Serial<<"Erro no sensor DHT11_21!"<<endl;
-      ERRODHT_21 = 1;
-      h_21=0.0;
-      t_21=0.0;
-      //return;
-      }else {
-       ERRODHT_21 = 0; 
-      }
-
+   
       statusRssi_dashboard = getSinalEstadoWifi();
-      statusMQTT_dashboard =getSinalEstadoMQTT();
-      
-      String JSON_Data = "{\"Input6\":";
-      JSON_Data += SENSOR_INPUT_6;
-      JSON_Data += ",\"Input7\":";
-      JSON_Data += SENSOR_INPUT_7;
-      JSON_Data += ",\"Input8\":";
-      JSON_Data += SENSOR_INPUT_8;
-      JSON_Data += ",\"Input9\":";
-      JSON_Data += SENSOR_INPUT_9;
-      JSON_Data += ",\"Input10\":";
-      JSON_Data += SENSOR_INPUT_10;
-      JSON_Data += ",\"Input11\":";
-      JSON_Data += SENSOR_INPUT_11;
-      JSON_Data += ",\"Input12\":";
-      JSON_Data += SENSOR_INPUT_12;
-      JSON_Data += ",\"Input13\":";
-      JSON_Data += SENSOR_INPUT_13;
-      JSON_Data += ",\"Input14\":";
-      JSON_Data += SENSOR_INPUT_14;
-      JSON_Data += ",\"Input15\":";
-      JSON_Data += SENSOR_INPUT_15;
-      JSON_Data += ",\"Input16\":";
-      JSON_Data += SENSOR_INPUT_16;
-      JSON_Data += ",\"Input17\":";
-      JSON_Data += SENSOR_INPUT_17;
-      JSON_Data += ",\"Input19\":";
-      JSON_Data += SENSOR_INPUT_19;
-      JSON_Data += ",\"Input20\":";
-      JSON_Data += SENSOR_INPUT_20;
-      JSON_Data += ",\"Input37\":";
-      JSON_Data += SENSOR_INPUT_37;
-      JSON_Data += ",\"Input38\":";
-      JSON_Data += SENSOR_INPUT_38;
-      JSON_Data += ",\"temp5\":";
+
+      String JSON_Data = "{\"temp5\":";
       JSON_Data += t_5;
       JSON_Data += ",\"hum5\":";
       JSON_Data += h_5;
@@ -1577,25 +1770,12 @@ void enviarDados()
       JSON_Data += ERRODHT_21;
       JSON_Data += ",\"RSSI\":";
       JSON_Data += statusRssi_dashboard;
-      JSON_Data += ",\"estMQTT\":";
-      JSON_Data += statusMQTT_dashboard;
-      JSON_Data += ",\"Output33\":";
-      JSON_Data += estadoLed33;
-      JSON_Data += ",\"Output34\":";
-      JSON_Data += estadoLed34;
-      JSON_Data += ",\"Output35\":";
-      JSON_Data += estadoLed35;
-      JSON_Data += ",\"Output36\":";
-      JSON_Data += estadoLed36;
-      JSON_Data += ",\"Output39\":";
-      JSON_Data += estadoLed39;
       JSON_Data += "}";
 
-      
- 
-   //Serial.println(JSON_Data);
-   websockets.broadcastTXT(JSON_Data);  // envia dados para todos os clientes ligados
+   Serial.println(JSON_Data);
+   websocketsAnalog.broadcastTXT(JSON_Data);  // envia dados para todos os clientes ligados
 }
+
 
 
 void statusLed33(int estadoLed)
