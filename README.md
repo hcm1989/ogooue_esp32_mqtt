@@ -62,7 +62,7 @@ The ESP32 hosts a local web interface (stored in the `data/` folder and served f
   **[Smart-HVAC-Energy-Management](https://github.com/hcm1989/Smart-HVAC-Energy-Management)**
 
 - Django central unit (Raspberry Pi):  
-  **[djangoProjectOgooueBackupV2](https://github.com/hcm1989/djangoProjectOgooueBackupV2)**
+  **[djangoProjectOgooueBackupV2](https://github.com/hcm1989/djangoProjectOgooueBackupV2/tree/master)**
 
 ## Notes
 
