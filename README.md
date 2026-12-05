@@ -21,6 +21,10 @@ It is the remote-module software component of the prototype documented in the ma
 
 ## Local Web Interface
 
+![ESP32 Local Dashboard](images/dashboard.png)
+
+*Local dashboard running on the ESP32-S2 showing Wi-Fi status, MQTT connection, analog inputs, digital inputs and outputs.*
+
 The ESP32 hosts a local web interface (stored in the `data/` folder and served from SPIFFS). It allows:
 
 - Wi-Fi and MQTT configuration
